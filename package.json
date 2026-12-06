@@ -1,0 +1,17 @@
+{
+  "name": "pgats-ecommerce-performance-k6",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "api:install": "npm --prefix src/ecommerce_performance_lab_api ci",
+    "api:start": "npm --prefix src/ecommerce_performance_lab_api start",
+    "api:test": "npm --prefix src/ecommerce_performance_lab_api test",
+    "smoke": "k6 run test/k6/smoke.test.js",
+    "test:closed": "k6 run -e TEST_PROFILE=closed test/k6/performance.test.js",
+    "test:open": "k6 run -e TEST_PROFILE=open test/k6/performance.test.js",
+    "test:all": "k6 run -e TEST_PROFILE=all test/k6/performance.test.js",
+    "diagnostic:products": "k6 run -e DIAGNOSTIC_ENDPOINT=products test/k6/diagnostics.test.js",
+    "diagnostic:search": "k6 run -e DIAGNOSTIC_ENDPOINT=product_search test/k6/diagnostics.test.js"
+  }
+}
+

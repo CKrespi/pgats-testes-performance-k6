@@ -1,0 +1,21 @@
+{
+  "endpoint": "products",
+  "rate": 65,
+  "duration": "15s",
+  "sloMs": 400,
+  "latency": {
+    "max": 815.7584,
+    "p(90)": 813.1928499999999,
+    "p(95)": 814.10825,
+    "p(99)": 815.12815,
+    "avg": 767.9733217213122,
+    "min": 50.7398,
+    "med": 809.83185
+  },
+  "droppedIterations": 0,
+  "thresholds": {
+    "p(95)<=400": {
+      "ok": false
+    }
+  }
+}

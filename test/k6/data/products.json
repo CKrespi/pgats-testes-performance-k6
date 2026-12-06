@@ -1,0 +1,8 @@
+[
+  { "q": "Notebook", "category": "Electronics", "minPrice": 500, "maxPrice": 5000 },
+  { "q": "Smartphone", "category": "Smartphones", "minPrice": 300, "maxPrice": 3000 },
+  { "q": "Headphone", "category": "Audio", "minPrice": 100, "maxPrice": 1500 },
+  { "q": "Gaming", "category": "Gaming", "minPrice": 200, "maxPrice": 2500 },
+  { "q": "Monitor", "category": "Computers", "minPrice": 500, "maxPrice": 4000 }
+]
+
