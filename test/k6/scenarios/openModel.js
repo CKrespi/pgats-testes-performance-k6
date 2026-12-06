@@ -46,7 +46,11 @@ export function executeOpenIteration(executionId, setupProductPool) {
     }
   });
 
-  if (!token) return;
+  if (!token) {
+    checkoutSuccessRate.add(false);
+    businessErrors.add(1);
+    return;
+  }
 
   group('navegacao e busca', () => {
     checkResponse(getCategories(), 'categories', [200], {
@@ -85,35 +89,48 @@ export function executeOpenIteration(executionId, setupProductPool) {
     }
   });
 
-  if (!selectedProduct) return;
+  if (!selectedProduct) {
+    checkoutSuccessRate.add(false);
+    businessErrors.add(1);
+    return;
+  }
 
   group('jornada de compra', () => {
     const add = addCartItem(token, selectedProduct.id, 1);
-    if (add.status === 201) {
-      activeCartItems.add(1, { endpoint: 'cart_add' });
-      checkResponse(getCart(token), 'cart_get', [200], {
-        'cart_get: itens presentes': ({ body }) => body && Array.isArray(body.items),
+    const addOk = checkResponse(add, 'cart_add', [201], {
+      'cart_add: item adicionado ao carrinho': ({ body }) =>
+        body && Array.isArray(body.items) && body.items.length > 0,
+    });
+    if (!addOk) {
+      checkoutSuccessRate.add(false);
+      businessErrors.add(1);
+      return;
+    }
+
+    const cart = getCart(token);
+    const cartBody = parseJson(cart);
+    const cartOk = checkResponse(cart, 'cart_get', [200], {
+      'cart_get: itens presentes': ({ body }) => body && Array.isArray(body.items) && body.items.length > 0,
+    });
+    if (!cartOk) {
+      checkoutSuccessRate.add(false);
+      businessErrors.add(1);
+      return;
+    }
+    activeCartItems.add(cartBody.items.length, { endpoint: 'cart_get' });
+
+    const order = createOrder(token);
+    const orderOk = checkResponse(order, 'order_create', [201], {
+      'order_create: pedido criado': ({ body }) => body && Number.isInteger(body.id),
+    });
+    checkoutSuccessRate.add(orderOk);
+    if (orderOk) {
+      successfulOrders.add(1);
+      const orderBody = parseJson(order);
+      checkResponse(getOrder(token, orderBody.id), 'order_get', [200], {
+        'order_get: id corresponde': ({ body }) => body && body.id === orderBody.id,
       });
-      const order = createOrder(token);
-      checkResponse(order, 'order_create', [201], {
-        'order_create: pedido criado': ({ body }) => body && Number.isInteger(body.id),
-      });
-      checkoutSuccessRate.add(order.status === 201);
-      if (order.status === 201) {
-        successfulOrders.add(1);
-        const orderBody = parseJson(order);
-        if (orderBody && orderBody.id) {
-          checkResponse(getOrder(token, orderBody.id), 'order_get', [200], {
-            'order_get: id corresponde': ({ body }) => body && body.id === orderBody.id,
-          });
-        }
-      } else {
-        businessErrors.add(1);
-      }
     } else {
-      checkResponse(add, 'cart_add', [409], {
-        'cart_add: estoque insuficiente tratado': ({ body }) => body !== null,
-      });
       businessErrors.add(1);
     }
   });

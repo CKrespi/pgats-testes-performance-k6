@@ -1,5 +1,15 @@
 node_modules/
+**/node_modules/
 npm-debug.log*
 .env
+.env.*
 *.log
+*.tmp
+*.temp
+*.swp
+.tmp/
+.cache/
+coverage/
+Thumbs.db
+.DS_Store
 

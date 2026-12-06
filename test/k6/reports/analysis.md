@@ -11,6 +11,8 @@
 - SLO: p95 <= 400 ms
 - Taxa de erro aceita pelo projeto: < 1%; sucesso de checks >= 99%
 
+`http_req_waiting` representa o tempo até o primeiro byte da resposta (TTFB). `http_req_duration` representa o tempo total de envio, espera e recebimento da requisição, excluindo bloqueio, conexão e negociação TLS. Os resultados das duas métricas são apresentados separadamente.
+
 Foram executados smoke, modelos fechado e aberto separadamente, os diagnosticos isolados e o perfil combinado `all`. Os testes de carga foram feitos somente contra a API local.
 
 ## Smoke test
@@ -64,14 +66,27 @@ O perfil sequencial executou o modelo fechado e, depois, o modelo aberto (start 
 - Checkout: 133 pedidos criados; 803 respostas 503 (85,79% de falhas em `/orders`)
 - p95 por endpoint: `/products` 810,61 ms e `/search/products` 2003,47 ms
 
+## Validacao do modelo aberto apos os ajustes
+
+Foi feita uma execucao adicional isolada para validar os novos checks, as metricas e a saida por perfil. Ela usou `TEST_PROFILE=open`, `RATE=1`, duracao de 120 s e a API local em `http://localhost:3001`; portanto, nao substitui nem deve ser comparada diretamente ao resultado-base do modelo aberto a 5 iteracoes/s.
+
+- Iteracoes: 120; descartadas: 0
+- Checks: 3765 aprovados e 222 falhos (94,43%)
+- `checkout_success_rate`: 9 sucessos e 111 falhas (7,50%); a metrica recebeu uma amostra para cada iteracao
+- `POST /orders`: 9 sucessos e 111 respostas 503
+- `active_cart_items`: valor observado 1, correspondente ao tamanho da lista retornada pelo carrinho
+- O k6 sinalizou os thresholds de `checkout_success_rate`, checks e erros HTTP, sem alterar os limites
+
+O resumo gerado por essa execucao esta em [summary-open.json](./summary-open.json) e [summary-open.html](./summary-open.html). O resumo combinado historico [summary.json](./summary.json) nao foi sobrescrito.
+
 ## Diagnosticos de endpoints
 
 Cada diagnostico usou `constant-arrival-rate` a 65 iteracoes/s por 15 s, isolado e sequencialmente. Houve zero iteracoes descartadas.
 
-| Endpoint | Requisicoes | Throughput | Media | Mediana | p90 | p95 | p99 | Maximo | Resultado |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `GET /products` | 977 (inclui setup) | 61,73 req/s | 767,97 ms | 809,83 ms | 813,19 ms | 814,11 ms | 815,13 ms | 815,76 ms | HTTP 200; violou p95 <= 400 ms |
-| `GET /search/products` | 977 (inclui setup) | 57,39 req/s | 1891,80 ms | 2011,06 ms | 2015,66 ms | 2016,46 ms | 2017,65 ms | 2018,62 ms | HTTP 200; violou p95 <= 400 ms |
+| Endpoint | Requisicoes | Throughput | `http_req_waiting` p95 / p99 | `http_req_duration` p95 / p99 | Maximo total | Resultado |
+|---|---:|---:|---:|---:|---:|---|
+| `GET /products` | 977 (inclui setup) | 61,73 req/s | 814,11 / 815,13 ms | 814,11 / 815,13 ms | 815,76 ms | HTTP 200; ambas violaram p95 <= 400 ms |
+| `GET /search/products` | 977 (inclui setup) | 57,39 req/s | 2016,32 / 2017,19 ms | 2016,46 / 2017,65 ms | 2018,62 ms | HTTP 200; ambas violaram p95 <= 400 ms |
 
 ### Sintomas observados e causas possiveis
 
@@ -86,17 +101,17 @@ As taxas do monitor da API sao globais, portanto os limites sao atingidos pela c
 
 ## Testes originais da API
 
-O comando `npm run api:test` foi executado anteriormente: 20 testes passaram e 1 falhou porque o endpoint de pedido respondeu 503. Isso e compativel com o mecanismo de erro deliberado da API; nao alteramos a API nem seus testes.
+Na revisao final, `npm run api:test` concluiu com 20 testes aprovados e 1 falho: o endpoint de pedido respondeu 503 no mecanismo de falha da API. A API e seus testes originais foram preservados.
 
 ## Evidencias e thresholds
 
-Arquivos gerados por `handleSummary()`:
+Evidencias historicas geradas por `handleSummary()` antes da separacao dos nomes por perfil:
 
 - [summary.json](./summary.json) e [summary.html](./summary.html): execucao combinada `TEST_PROFILE=all`.
 - [diagnostic-products-analysis.json](./diagnostic-products-analysis.json): resumo do diagnostico de `/products`.
 - [diagnostic-product_search-analysis.json](./diagnostic-product_search-analysis.json): resumo do diagnostico de `/search/products`.
 
-Os thresholds violados foram preservados. Os codigos de saida 99 nos modelos de carga e diagnosticos indicam thresholds reais violados, nao falha de compilacao ou do runner.
+As novas execucoes geram `summary-closed.*`, `summary-open.*` ou `summary-all.*` sem substituir esses arquivos historicos. Os thresholds violados foram preservados. Os codigos de saida 99 nos modelos de carga e diagnosticos indicam thresholds reais violados, nao falha de compilacao ou do runner.
 
 ## Conclusao
 

@@ -55,22 +55,56 @@ export function diagnoseEndpoint() {
 }
 
 export function handleSummary(data) {
-  const metricName = `http_req_duration{endpoint:${endpoint}}`;
-  const metric = data.metrics[metricName];
-  const values = metric && metric.values ? metric.values : {};
+  const waitingMetric = data.metrics[`http_req_waiting{endpoint:${endpoint}}`];
+  const durationMetric = data.metrics[`http_req_duration{endpoint:${endpoint}}`];
+  const failedMetric = data.metrics[`http_req_failed{endpoint:${endpoint}}`];
+  const waitingValues = waitingMetric && waitingMetric.values ? waitingMetric.values : {};
+  const durationValues = durationMetric && durationMetric.values ? durationMetric.values : {};
+  const failedValues = failedMetric && failedMetric.values ? failedMetric.values : {};
+  const droppedMetric = data.metrics.dropped_iterations;
+  const droppedIterations = data.metrics.dropped_iterations
+    ? data.metrics.dropped_iterations.values.count
+    : null;
   const report = {
     endpoint,
     rate,
     duration: '15s',
     sloMs: environment.sloMs,
-    latency: values,
-    droppedIterations: data.metrics.dropped_iterations
-      ? data.metrics.dropped_iterations.values.count
-      : null,
-    thresholds: metric ? metric.thresholds : {},
+    measurements: {
+      http_req_waiting: {
+        description: 'Tempo até o primeiro byte da resposta (TTFB)',
+        values: waitingValues,
+        thresholds: waitingMetric && waitingMetric.thresholds ? waitingMetric.thresholds : {},
+      },
+      http_req_duration: {
+        description: 'Duração total da requisição, excluindo bloqueio, conexão e TLS',
+        values: durationValues,
+        thresholds: durationMetric && durationMetric.thresholds ? durationMetric.thresholds : {},
+      },
+    },
+    httpReqFailed: failedValues,
+    droppedIterations,
+    thresholds: {
+      http_req_waiting: waitingMetric && waitingMetric.thresholds ? waitingMetric.thresholds : {},
+      http_req_duration: durationMetric && durationMetric.thresholds ? durationMetric.thresholds : {},
+      http_req_failed: failedMetric && failedMetric.thresholds ? failedMetric.thresholds : {},
+      dropped_iterations: droppedMetric && droppedMetric.thresholds ? droppedMetric.thresholds : {},
+    },
+  };
+  const status = (metric) => {
+    const results = Object.keys(metric && metric.thresholds ? metric.thresholds : {})
+      .map((name) => `${name}: ${metric.thresholds[name].ok ? 'PASSOU' : 'FALHOU'}`);
+    return results.length ? results.join(', ') : 'sem threshold';
   };
   return {
-    stdout: `Diagnostico ${endpoint}: p95=${values['p(95)']} ms, max=${values.max} ms\n`,
+    stdout: [
+      `Diagnóstico ${endpoint} (SLO p95 <= ${environment.sloMs} ms):`,
+      `http_req_waiting (TTFB): p95=${waitingValues['p(95)']} ms, max=${waitingValues.max} ms; ${status(waitingMetric)}`,
+      `http_req_duration (duração total): p95=${durationValues['p(95)']} ms, max=${durationValues.max} ms; ${status(durationMetric)}`,
+      `http_req_failed: ${JSON.stringify(failedValues)}; ${status(failedMetric)}`,
+      `Iterações descartadas: ${droppedIterations}; ${status(data.metrics.dropped_iterations)}`,
+      '',
+    ].join('\n'),
     [`test/k6/reports/diagnostic-${endpoint}.json`]: JSON.stringify(data, null, 2),
     [`test/k6/reports/diagnostic-${endpoint}-analysis.json`]: JSON.stringify(report, null, 2),
   };

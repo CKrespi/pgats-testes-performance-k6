@@ -996,7 +996,6 @@
     }
   },
   "setup_data": {
-    "adminToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjEsImlhdCI6MTc5NjUxNDk5NSwiZXhwIjoxNzk2NTQzNzk1fQ.Q_-EkX5QVFZqFkt8_PvMYRXypTGo_tj0PgEAPfItliA",
     "executionId": "1796514995883-870119",
     "productPool": [
       {
@@ -1917,70 +1916,70 @@
         "id": "dbb7ec4b585fc946fc69edf52768f4ba",
         "groups": [],
         "checks": [
-            {
-              "path": "::cadastro e autenticacao::auth_register: status esperado",
-              "id": "0aeb083aa6380f72e3c36d50a7c8ce68",
-              "passes": 936,
-              "fails": 0,
-              "name": "auth_register: status esperado"
-            },
-            {
-              "fails": 0,
-              "name": "auth_register: JSON valido",
-              "path": "::cadastro e autenticacao::auth_register: JSON valido",
-              "id": "46223adb7590ade4181344b5ecb10fd0",
-              "passes": 936
-            },
-            {
-              "name": "auth_register: usuario criado",
-              "path": "::cadastro e autenticacao::auth_register: usuario criado",
-              "id": "c62750a5100a4ef8fc8930ce938c23ce",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "auth_login: status esperado",
-              "path": "::cadastro e autenticacao::auth_login: status esperado",
-              "id": "7c53bb3dfd80b81a7d4291af53900af1",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "auth_login: JSON valido",
-              "path": "::cadastro e autenticacao::auth_login: JSON valido",
-              "id": "e886810d5df3afce6051c4b980235a37",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "auth_login: token JWT presente",
-              "path": "::cadastro e autenticacao::auth_login: token JWT presente",
-              "id": "cf6c0aa61d1766eca7afad0f5eaf50c9",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "fails": 0,
-              "name": "auth_me: status esperado",
-              "path": "::cadastro e autenticacao::auth_me: status esperado",
-              "id": "8e9ba1561d6db643f17f89f95bcf7de2",
-              "passes": 936
-            },
-            {
-              "name": "auth_me: JSON valido",
-              "path": "::cadastro e autenticacao::auth_me: JSON valido",
-              "id": "c6f71548749e67d7b09ed1b31efe829f",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "auth_me: email corresponde",
-              "path": "::cadastro e autenticacao::auth_me: email corresponde",
-              "id": "a435a96eafcf1d170a34421b7fba125a",
-              "passes": 936,
-              "fails": 0
-            }
-          ],
+          {
+            "path": "::cadastro e autenticacao::auth_register: status esperado",
+            "id": "0aeb083aa6380f72e3c36d50a7c8ce68",
+            "passes": 936,
+            "fails": 0,
+            "name": "auth_register: status esperado"
+          },
+          {
+            "fails": 0,
+            "name": "auth_register: JSON valido",
+            "path": "::cadastro e autenticacao::auth_register: JSON valido",
+            "id": "46223adb7590ade4181344b5ecb10fd0",
+            "passes": 936
+          },
+          {
+            "name": "auth_register: usuario criado",
+            "path": "::cadastro e autenticacao::auth_register: usuario criado",
+            "id": "c62750a5100a4ef8fc8930ce938c23ce",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "auth_login: status esperado",
+            "path": "::cadastro e autenticacao::auth_login: status esperado",
+            "id": "7c53bb3dfd80b81a7d4291af53900af1",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "auth_login: JSON valido",
+            "path": "::cadastro e autenticacao::auth_login: JSON valido",
+            "id": "e886810d5df3afce6051c4b980235a37",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "auth_login: token JWT presente",
+            "path": "::cadastro e autenticacao::auth_login: token JWT presente",
+            "id": "cf6c0aa61d1766eca7afad0f5eaf50c9",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "auth_me: status esperado",
+            "path": "::cadastro e autenticacao::auth_me: status esperado",
+            "id": "8e9ba1561d6db643f17f89f95bcf7de2",
+            "passes": 936
+          },
+          {
+            "name": "auth_me: JSON valido",
+            "path": "::cadastro e autenticacao::auth_me: JSON valido",
+            "id": "c6f71548749e67d7b09ed1b31efe829f",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "auth_me: email corresponde",
+            "path": "::cadastro e autenticacao::auth_me: email corresponde",
+            "id": "a435a96eafcf1d170a34421b7fba125a",
+            "passes": 936,
+            "fails": 0
+          }
+        ],
         "name": "cadastro e autenticacao",
         "path": "::cadastro e autenticacao"
       },
@@ -1990,201 +1989,201 @@
         "id": "55fe5e4b21d1d17214e2d2397dbddfdb",
         "groups": [],
         "checks": [
-            {
-              "id": "74f917939d7faa886627db0c201b205a",
-              "passes": 936,
-              "fails": 0,
-              "name": "categories: status esperado",
-              "path": "::navegacao e busca::categories: status esperado"
-            },
-            {
-              "name": "categories: JSON valido",
-              "path": "::navegacao e busca::categories: JSON valido",
-              "id": "073294b3ff6b07b55620bfd6591be6f1",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "categories: lista existe",
-              "path": "::navegacao e busca::categories: lista existe",
-              "id": "e3a90648d6de175f4e52c3dba2ab69e5",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "products: status esperado",
-              "path": "::navegacao e busca::products: status esperado",
-              "id": "0239589892c57c9624a9e17ab1e273e5",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "path": "::navegacao e busca::products: JSON valido",
-              "id": "caa7382cb727d8184ed540298393615a",
-              "passes": 936,
-              "fails": 0,
-              "name": "products: JSON valido"
-            },
-            {
-              "passes": 936,
-              "fails": 0,
-              "name": "products: itens existem",
-              "path": "::navegacao e busca::products: itens existem",
-              "id": "0111db0c0e246a4f5616a913dcd2afe2"
-            },
-            {
-              "name": "product_search: status esperado",
-              "path": "::navegacao e busca::product_search: status esperado",
-              "id": "68945b505131d05639281881122706ef",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "passes": 936,
-              "fails": 0,
-              "name": "product_search: JSON valido",
-              "path": "::navegacao e busca::product_search: JSON valido",
-              "id": "280d95a5f42b4f6e31143903212c82c7"
-            },
-            {
-              "name": "product_search: lista existe",
-              "path": "::navegacao e busca::product_search: lista existe",
-              "id": "c324069fc9549b16832410aedf09d705",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "product_detail: status esperado",
-              "path": "::navegacao e busca::product_detail: status esperado",
-              "id": "c55db9e6a451bce06d9eb77c85ac760b",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "id": "8f4f5c6639a128a7e070902f0c802fb2",
-              "passes": 936,
-              "fails": 0,
-              "name": "product_detail: JSON valido",
-              "path": "::navegacao e busca::product_detail: JSON valido"
-            },
-            {
-              "name": "product_detail: id corresponde",
-              "path": "::navegacao e busca::product_detail: id corresponde",
-              "id": "95931c0a03da4673d26dff20c7441f14",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "passes": 936,
-              "fails": 0,
-              "name": "product_stock: status esperado",
-              "path": "::navegacao e busca::product_stock: status esperado",
-              "id": "d8153bd8383dcb90dc52c916fd9226bb"
-            },
-            {
-              "id": "8977163a08697dfde37b10e0d17eab96",
-              "passes": 936,
-              "fails": 0,
-              "name": "product_stock: JSON valido",
-              "path": "::navegacao e busca::product_stock: JSON valido"
-            },
-            {
-              "name": "product_stock: estoque presente",
-              "path": "::navegacao e busca::product_stock: estoque presente",
-              "id": "ebc64e57955b1eecfc613f0d7850ecc9",
-              "passes": 936,
-              "fails": 0
-            }
-          ]
+          {
+            "id": "74f917939d7faa886627db0c201b205a",
+            "passes": 936,
+            "fails": 0,
+            "name": "categories: status esperado",
+            "path": "::navegacao e busca::categories: status esperado"
+          },
+          {
+            "name": "categories: JSON valido",
+            "path": "::navegacao e busca::categories: JSON valido",
+            "id": "073294b3ff6b07b55620bfd6591be6f1",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "categories: lista existe",
+            "path": "::navegacao e busca::categories: lista existe",
+            "id": "e3a90648d6de175f4e52c3dba2ab69e5",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "products: status esperado",
+            "path": "::navegacao e busca::products: status esperado",
+            "id": "0239589892c57c9624a9e17ab1e273e5",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "path": "::navegacao e busca::products: JSON valido",
+            "id": "caa7382cb727d8184ed540298393615a",
+            "passes": 936,
+            "fails": 0,
+            "name": "products: JSON valido"
+          },
+          {
+            "passes": 936,
+            "fails": 0,
+            "name": "products: itens existem",
+            "path": "::navegacao e busca::products: itens existem",
+            "id": "0111db0c0e246a4f5616a913dcd2afe2"
+          },
+          {
+            "name": "product_search: status esperado",
+            "path": "::navegacao e busca::product_search: status esperado",
+            "id": "68945b505131d05639281881122706ef",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "passes": 936,
+            "fails": 0,
+            "name": "product_search: JSON valido",
+            "path": "::navegacao e busca::product_search: JSON valido",
+            "id": "280d95a5f42b4f6e31143903212c82c7"
+          },
+          {
+            "name": "product_search: lista existe",
+            "path": "::navegacao e busca::product_search: lista existe",
+            "id": "c324069fc9549b16832410aedf09d705",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "product_detail: status esperado",
+            "path": "::navegacao e busca::product_detail: status esperado",
+            "id": "c55db9e6a451bce06d9eb77c85ac760b",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "id": "8f4f5c6639a128a7e070902f0c802fb2",
+            "passes": 936,
+            "fails": 0,
+            "name": "product_detail: JSON valido",
+            "path": "::navegacao e busca::product_detail: JSON valido"
+          },
+          {
+            "name": "product_detail: id corresponde",
+            "path": "::navegacao e busca::product_detail: id corresponde",
+            "id": "95931c0a03da4673d26dff20c7441f14",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "passes": 936,
+            "fails": 0,
+            "name": "product_stock: status esperado",
+            "path": "::navegacao e busca::product_stock: status esperado",
+            "id": "d8153bd8383dcb90dc52c916fd9226bb"
+          },
+          {
+            "id": "8977163a08697dfde37b10e0d17eab96",
+            "passes": 936,
+            "fails": 0,
+            "name": "product_stock: JSON valido",
+            "path": "::navegacao e busca::product_stock: JSON valido"
+          },
+          {
+            "name": "product_stock: estoque presente",
+            "path": "::navegacao e busca::product_stock: estoque presente",
+            "id": "ebc64e57955b1eecfc613f0d7850ecc9",
+            "passes": 936,
+            "fails": 0
+          }
+        ]
       },
       {
         "groups": [],
         "checks": [
-            {
-              "name": "cart_add: status esperado",
-              "path": "::jornada de compra::cart_add: status esperado",
-              "id": "9a695d215f362736bd51ddd26b71458d",
-              "passes": 335,
-              "fails": 0
-            },
-            {
-              "name": "cart_add: JSON valido",
-              "path": "::jornada de compra::cart_add: JSON valido",
-              "id": "be5fa98a6458799c62c95bf9df065640",
-              "passes": 335,
-              "fails": 0
-            },
-            {
-              "fails": 0,
-              "name": "cart_add: resposta valida",
-              "path": "::jornada de compra::cart_add: resposta valida",
-              "id": "7e48a2adaf0a738f5c483b3715db95e1",
-              "passes": 335
-            },
-            {
-              "name": "cart_get: status esperado",
-              "path": "::jornada de compra::cart_get: status esperado",
-              "id": "cef0db7c674c3d3f6a9e93bff7e0337a",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "cart_get: JSON valido",
-              "path": "::jornada de compra::cart_get: JSON valido",
-              "id": "f5ccdbfe421a9c2ab3b79617de422cd7",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "cart_get: itens presentes",
-              "path": "::jornada de compra::cart_get: itens presentes",
-              "id": "40a7602a8790fad0ef061fcf4feaf774",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "fails": 803,
-              "name": "order_create: status esperado",
-              "path": "::jornada de compra::order_create: status esperado",
-              "id": "513ffe07ea3a1ca7ac2e15dcc4875546",
-              "passes": 133
-            },
-            {
-              "name": "order_create: JSON valido",
-              "path": "::jornada de compra::order_create: JSON valido",
-              "id": "2af8952658054c6482eddd0f0c9e3114",
-              "passes": 936,
-              "fails": 0
-            },
-            {
-              "name": "order_create: pedido criado",
-              "path": "::jornada de compra::order_create: pedido criado",
-              "id": "650a8c891af26901666d2be3132402ef",
-              "passes": 133,
-              "fails": 803
-            },
-            {
-              "id": "c735592597a20ac9257de6e481d634c7",
-              "passes": 133,
-              "fails": 0,
-              "name": "order_get: status esperado",
-              "path": "::jornada de compra::order_get: status esperado"
-            },
-            {
-              "fails": 0,
-              "name": "order_get: JSON valido",
-              "path": "::jornada de compra::order_get: JSON valido",
-              "id": "583f775ac006a6277b66ebcf884baa91",
-              "passes": 133
-            },
-            {
-              "fails": 0,
-              "name": "order_get: id corresponde",
-              "path": "::jornada de compra::order_get: id corresponde",
-              "id": "26fc328fa9ef25448008fa8db15b8b11",
-              "passes": 133
-            }
-          ],
+          {
+            "name": "cart_add: status esperado",
+            "path": "::jornada de compra::cart_add: status esperado",
+            "id": "9a695d215f362736bd51ddd26b71458d",
+            "passes": 335,
+            "fails": 0
+          },
+          {
+            "name": "cart_add: JSON valido",
+            "path": "::jornada de compra::cart_add: JSON valido",
+            "id": "be5fa98a6458799c62c95bf9df065640",
+            "passes": 335,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "cart_add: resposta valida",
+            "path": "::jornada de compra::cart_add: resposta valida",
+            "id": "7e48a2adaf0a738f5c483b3715db95e1",
+            "passes": 335
+          },
+          {
+            "name": "cart_get: status esperado",
+            "path": "::jornada de compra::cart_get: status esperado",
+            "id": "cef0db7c674c3d3f6a9e93bff7e0337a",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "cart_get: JSON valido",
+            "path": "::jornada de compra::cart_get: JSON valido",
+            "id": "f5ccdbfe421a9c2ab3b79617de422cd7",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "cart_get: itens presentes",
+            "path": "::jornada de compra::cart_get: itens presentes",
+            "id": "40a7602a8790fad0ef061fcf4feaf774",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "fails": 803,
+            "name": "order_create: status esperado",
+            "path": "::jornada de compra::order_create: status esperado",
+            "id": "513ffe07ea3a1ca7ac2e15dcc4875546",
+            "passes": 133
+          },
+          {
+            "name": "order_create: JSON valido",
+            "path": "::jornada de compra::order_create: JSON valido",
+            "id": "2af8952658054c6482eddd0f0c9e3114",
+            "passes": 936,
+            "fails": 0
+          },
+          {
+            "name": "order_create: pedido criado",
+            "path": "::jornada de compra::order_create: pedido criado",
+            "id": "650a8c891af26901666d2be3132402ef",
+            "passes": 133,
+            "fails": 803
+          },
+          {
+            "id": "c735592597a20ac9257de6e481d634c7",
+            "passes": 133,
+            "fails": 0,
+            "name": "order_get: status esperado",
+            "path": "::jornada de compra::order_get: status esperado"
+          },
+          {
+            "fails": 0,
+            "name": "order_get: JSON valido",
+            "path": "::jornada de compra::order_get: JSON valido",
+            "id": "583f775ac006a6277b66ebcf884baa91",
+            "passes": 133
+          },
+          {
+            "fails": 0,
+            "name": "order_get: id corresponde",
+            "path": "::jornada de compra::order_get: id corresponde",
+            "id": "26fc328fa9ef25448008fa8db15b8b11",
+            "passes": 133
+          }
+        ],
         "name": "jornada de compra",
         "path": "::jornada de compra",
         "id": "503b108e45fee5debab90ecf3946fa86"

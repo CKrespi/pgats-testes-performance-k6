@@ -1,0 +1,2212 @@
+{
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 120089.3895
+  },
+  "metrics": {
+    "http_req_waiting": {
+      "contains": "time",
+      "values": {
+        "p(95)": 63.158210000000004,
+        "p(99)": 64.76734400000001,
+        "avg": 19.305819519519517,
+        "min": 0,
+        "med": 0.74015,
+        "max": 65.5211,
+        "p(90)": 62.12738
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_waiting{endpoint:product_stock}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.1431225,
+        "min": 0,
+        "med": 0,
+        "max": 2.0912,
+        "p(90)": 0.51029,
+        "p(95)": 0.57036,
+        "p(99)": 1.8355090000000014
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:auth_login}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 16.573,
+        "avg": 13.761283471074387,
+        "min": 2.9981,
+        "med": 13.5984,
+        "max": 22.0029,
+        "p(90)": 14.5741,
+        "p(95)": 15.0168
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "min": 75.9533,
+        "med": 218.5454,
+        "max": 222.5508,
+        "p(90)": 220.2209,
+        "p(95)": 220.7593,
+        "p(99)": 221.60934,
+        "avg": 217.41392809917357
+      },
+      "type": "trend"
+    },
+    "http_req_duration{endpoint:cart_add}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1.6289,
+        "p(90)": 1.18721,
+        "p(95)": 1.34161,
+        "p(99)": 1.532915,
+        "avg": 0.7239033333333336,
+        "min": 0,
+        "med": 0.5801000000000001
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 62.374900000000004,
+        "p(95)": 63.468340000000005,
+        "p(99)": 65.029714,
+        "avg": 19.402711861861857,
+        "min": 0,
+        "med": 1.00055,
+        "max": 66.0968
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:products}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 63.2917,
+        "max": 66.0968,
+        "p(90)": 65.0633,
+        "p(95)": 65.552,
+        "p(99)": 65.99298,
+        "avg": 63.14740413223141,
+        "min": 52.8542
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.046334309309309304,
+        "min": 0,
+        "med": 0,
+        "max": 0.6721,
+        "p(90)": 0,
+        "p(95)": 0.5433250000000001,
+        "p(99)": 0.5691360000000003
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0.5140360000000007,
+        "avg": 0.009113513513513515,
+        "min": 0,
+        "med": 0,
+        "max": 0.7789,
+        "p(90)": 0
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 120,
+        "rate": 0.9992556419815924
+      }
+    },
+    "http_req_failed{endpoint:product_search}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:order_create}": {
+      "contains": "time",
+      "values": {
+        "p(99)": 60.921123,
+        "avg": 59.035527500000015,
+        "min": 52.9304,
+        "med": 59.13435,
+        "max": 61.2131,
+        "p(90)": 60.257509999999996,
+        "p(95)": 60.448675
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "avg": 0,
+        "min": 0
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 72.85662083333334,
+        "min": 28.5727,
+        "med": 61.29615,
+        "max": 130.7388,
+        "p(90)": 128.15027,
+        "p(95)": 128.761825,
+        "p(99)": 129.972407
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.08777882882882883,
+        "min": 0,
+        "med": 0,
+        "max": 1.5015,
+        "p(90)": 0.5084200000000003,
+        "p(95)": 0.7068600000000002,
+        "p(99)": 0.999438
+      }
+    },
+    "http_req_waiting{endpoint:products}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 64.9958,
+        "p(99)": 65.38382,
+        "avg": 62.858914049586794,
+        "min": 52.8542,
+        "med": 62.9704,
+        "max": 65.5211,
+        "p(90)": 64.8312
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:auth_register}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 14.308470000000002,
+        "p(95)": 14.711084999999999,
+        "p(99)": 17.724167000000005,
+        "avg": 13.736731666666667,
+        "min": 12.5354,
+        "med": 13.547450000000001,
+        "max": 19.545
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:order_get}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.505,
+        "med": 0.6045,
+        "max": 0.7467,
+        "p(90)": 0.6775800000000001,
+        "p(95)": 0.71214,
+        "p(99)": 0.739788,
+        "avg": 0.5930444444444444
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:product_search}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 63.58871,
+        "p(99)": 64.17266599999999,
+        "avg": 61.90605916666665,
+        "min": 59.6114,
+        "med": 61.8498,
+        "max": 64.318,
+        "p(90)": 63.13573
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{endpoint:order_create}": {
+      "values": {
+        "rate": 0.925,
+        "passes": 111,
+        "fails": 9
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": false
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "business_errors": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 111,
+        "rate": 0.924311468832973
+      }
+    },
+    "http_req_waiting{endpoint:cart_add}": {
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 1.2402590000000002,
+        "avg": 0.5980983333333332,
+        "min": 0,
+        "med": 0.523,
+        "max": 1.3407,
+        "p(90)": 0.74339,
+        "p(95)": 1.0874849999999998
+      }
+    },
+    "registration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 15,
+        "max": 21,
+        "p(90)": 15,
+        "p(95)": 16,
+        "p(99)": 17.620000000000005,
+        "avg": 14.65,
+        "min": 13
+      }
+    },
+    "product_search_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 62.53333333333333,
+        "min": 61,
+        "med": 62,
+        "max": 65,
+        "p(90)": 64,
+        "p(95)": 64.05,
+        "p(99)": 65
+      }
+    },
+    "http_req_duration{endpoint:status}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1.0008,
+        "p(90)": 1.0008,
+        "p(95)": 1.0008,
+        "p(99)": 1.0008,
+        "avg": 1.0008,
+        "min": 1.0008,
+        "med": 1.0008
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{endpoint:categories}": {
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "checkout_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 54,
+        "med": 59,
+        "max": 61,
+        "p(90)": 60,
+        "p(95)": 61,
+        "p(99)": 61,
+        "avg": 59.25
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 10,
+        "min": 10,
+        "max": 10
+      }
+    },
+    "http_req_duration{endpoint:auth_login}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 2.9981,
+        "med": 13.7235,
+        "max": 22.0029,
+        "p(90)": 14.6318,
+        "p(95)": 15.0235,
+        "p(99)": 16.65558,
+        "avg": 13.857969421487608
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "successful_orders": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9,
+        "rate": 0.07494417314861943
+      }
+    },
+    "http_req_failed{endpoint:cart_get}": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "http_req_failed{endpoint:cart_add}": {
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1332,
+        "rate": 11.091737625995675
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.05303603603603603,
+        "min": 0,
+        "med": 0,
+        "max": 6.8244,
+        "p(90)": 0,
+        "p(95)": 0.5441050000000001,
+        "p(99)": 0.570914
+      }
+    },
+    "http_req_waiting{endpoint:order_create}": {
+      "contains": "time",
+      "values": {
+        "p(90)": 60.19438,
+        "p(95)": 60.448675,
+        "p(99)": 60.921123,
+        "avg": 58.96506750000001,
+        "min": 52.9304,
+        "med": 59.02105,
+        "max": 61.2131
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{endpoint:cart_get}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.5877549999999997,
+        "min": 0,
+        "med": 0.50295,
+        "max": 6.0272,
+        "p(90)": 0.76416,
+        "p(95)": 0.8011799999999993,
+        "p(99)": 1.419954000000001
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:product_stock}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 2.0912,
+        "p(90)": 0.5220600000000003,
+        "p(95)": 0.763525,
+        "p(99)": 1.8355090000000014,
+        "avg": 0.16458000000000003
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "active_cart_items": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1,
+        "min": 1,
+        "max": 1
+      }
+    },
+    "http_req_failed{endpoint:auth_me}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 277784,
+        "rate": 2313.143577101789
+      }
+    },
+    "http_req_failed{endpoint:products}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 121
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "successful_registrations": {
+      "values": {
+        "count": 120,
+        "rate": 0.9992556419815924
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_failed{endpoint:status}": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 1
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "http_req_waiting{endpoint:auth_register}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 14.22011,
+        "p(95)": 14.572194999999999,
+        "p(99)": 17.240976000000003,
+        "avg": 13.615233333333329,
+        "min": 12.5309,
+        "med": 13.54065,
+        "max": 19.545
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:auth_me}": {
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.6353783333333334,
+        "min": 0.5013,
+        "med": 0.50415,
+        "max": 2.5085,
+        "p(90)": 0.99949,
+        "p(95)": 1.0265849999999999,
+        "p(99)": 1.925611000000001
+      }
+    },
+    "http_req_waiting{endpoint:status}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 1.0008,
+        "p(99)": 1.0008,
+        "avg": 1.0008,
+        "min": 1.0008,
+        "med": 1.0008,
+        "max": 1.0008,
+        "p(90)": 1.0008
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:categories}": {
+      "contains": "time",
+      "values": {
+        "p(90)": 0.5029,
+        "p(95)": 0.5052099999999999,
+        "p(99)": 0.9115850000000011,
+        "avg": 0.07571416666666667,
+        "min": 0,
+        "med": 0,
+        "max": 1.0045
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "avg": 15.799463308763327,
+        "min": 0,
+        "med": 0.6897,
+        "max": 66.0968,
+        "p(90)": 62.5257,
+        "p(95)": 63.5699,
+        "p(99)": 65.0591
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.944319036869827,
+        "passes": 3765,
+        "fails": 222
+      },
+      "thresholds": {
+        "rate>=0.99": {
+          "ok": false
+        }
+      }
+    },
+    "http_req_failed{endpoint:product_stock}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:order_get}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.6416,
+        "max": 1.3577,
+        "p(90)": 1.23378,
+        "p(95)": 1.29574,
+        "p(99)": 1.345308,
+        "avg": 0.7542666666666666,
+        "min": 0.5101
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed": {
+      "values": {
+        "rate": 0.08333333333333333,
+        "passes": 111,
+        "fails": 1221
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": false
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "registration_success_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 120
+      },
+      "thresholds": {
+        "rate>=0.99": {
+          "ok": true
+        }
+      }
+    },
+    "login_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 3,
+        "med": 14,
+        "max": 23,
+        "p(90)": 15,
+        "p(95)": 15,
+        "p(99)": 16.799999999999997,
+        "avg": 14.12396694214876
+      }
+    },
+    "checkout_success_rate": {
+      "contains": "default",
+      "values": {
+        "rate": 0.075,
+        "passes": 9,
+        "fails": 111
+      },
+      "thresholds": {
+        "rate>=0.99": {
+          "ok": false
+        }
+      },
+      "type": "rate"
+    },
+    "dropped_iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:product_detail}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1.059,
+        "p(90)": 0.76204,
+        "p(95)": 0.999815,
+        "p(99)": 1.001515,
+        "avg": 0.5192683333333334,
+        "min": 0,
+        "med": 0.5034
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:cart_get}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 6.0272,
+        "p(90)": 0.75901,
+        "p(95)": 0.786515,
+        "p(99)": 1.4171230000000012,
+        "avg": 0.583445833333333,
+        "min": 0,
+        "med": 0.50295
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:product_search}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 65.0017,
+        "p(90)": 63.537169999999996,
+        "p(95)": 63.7597,
+        "p(99)": 64.757263,
+        "avg": 62.11411833333331,
+        "min": 59.6114,
+        "med": 62.0469
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{endpoint:auth_me}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.7005083333333334,
+        "min": 0.5013,
+        "med": 0.5048,
+        "max": 2.5085,
+        "p(90)": 1.09207,
+        "p(95)": 1.3513899999999994,
+        "p(99)": 2.192508
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_failed{endpoint:auth_login}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 121
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 1310868,
+        "rate": 10915.768707442718
+      }
+    },
+    "http_req_failed{endpoint:product_detail}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_waiting{endpoint:categories}": {
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1.0045,
+        "p(90)": 0,
+        "p(95)": 0.502995,
+        "p(99)": 0.515026,
+        "avg": 0.0505125,
+        "min": 0,
+        "med": 0
+      }
+    },
+    "http_req_waiting{endpoint:product_detail}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0.999135,
+        "p(99)": 1.000281,
+        "avg": 0.48616166666666677,
+        "min": 0,
+        "med": 0.5033,
+        "max": 1.0018,
+        "p(90)": 0.6618700000000004
+      },
+      "thresholds": {
+        "p(95)<=400": {
+          "ok": true
+        }
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 0,
+        "min": 0,
+        "max": 0
+      }
+    },
+    "http_req_failed{endpoint:auth_register}": {
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 120
+      }
+    },
+    "http_req_failed{endpoint:order_get}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 0,
+        "fails": 9,
+        "rate": 0
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    }
+  },
+  "setup_data": {
+    "executionId": "1796516662176-836183",
+    "productPool": [
+      {
+        "name": "Notebook Pro 15 1",
+        "price": 49.9,
+        "stock": 20,
+        "categoryId": 1,
+        "createdAt": "2026-12-06T00:23:52.991Z",
+        "description": "Produto de qualidade da categoria Electronics",
+        "id": 1
+      },
+      {
+        "createdAt": "2026-12-06T00:22:52.992Z",
+        "description": "Produto de qualidade da categoria Computers",
+        "id": 2,
+        "name": "Smartphone X 1",
+        "price": 87.33,
+        "stock": 21,
+        "categoryId": 2
+      },
+      {
+        "createdAt": "2026-12-06T00:21:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones",
+        "id": 3,
+        "name": "Headphone Wireless 1",
+        "price": 124.76,
+        "stock": 22,
+        "categoryId": 3
+      },
+      {
+        "categoryId": 4,
+        "createdAt": "2026-12-06T00:20:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming",
+        "id": 4,
+        "name": "Gaming Keyboard 1",
+        "price": 162.19,
+        "stock": 23
+      },
+      {
+        "name": "Monitor 27 1",
+        "price": 199.62,
+        "stock": 24,
+        "categoryId": 5,
+        "createdAt": "2026-12-06T00:19:52.992Z",
+        "description": "Produto de qualidade da categoria Books",
+        "id": 5
+      },
+      {
+        "id": 6,
+        "name": "Livro JavaScript 1",
+        "price": 237.05,
+        "stock": 25,
+        "categoryId": 6,
+        "createdAt": "2026-12-06T00:18:52.992Z",
+        "description": "Produto de qualidade da categoria Home"
+      },
+      {
+        "createdAt": "2026-12-06T00:17:52.992Z",
+        "description": "Produto de qualidade da categoria Sports",
+        "id": 7,
+        "name": "Cadeira Ergonomica 1",
+        "price": 274.48,
+        "stock": 26,
+        "categoryId": 7
+      },
+      {
+        "categoryId": 8,
+        "createdAt": "2026-12-06T00:16:52.992Z",
+        "description": "Produto de qualidade da categoria Audio",
+        "id": 8,
+        "name": "Camera Digital 1",
+        "price": 311.91,
+        "stock": 27
+      },
+      {
+        "categoryId": 9,
+        "createdAt": "2026-12-06T00:15:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen",
+        "id": 9,
+        "name": "Smart TV 55 1",
+        "price": 349.34,
+        "stock": 28
+      },
+      {
+        "stock": 29,
+        "categoryId": 10,
+        "createdAt": "2026-12-06T00:14:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion",
+        "id": 10,
+        "name": "Running Shoes 1",
+        "price": 386.77
+      },
+      {
+        "stock": 30,
+        "categoryId": 11,
+        "createdAt": "2026-12-06T00:13:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 2",
+        "id": 11,
+        "name": "Notebook Pro 15 2",
+        "price": 424.2
+      },
+      {
+        "price": 461.63,
+        "stock": 31,
+        "categoryId": 12,
+        "createdAt": "2026-12-06T00:12:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 2",
+        "id": 12,
+        "name": "Smartphone X 2"
+      },
+      {
+        "description": "Produto de qualidade da categoria Smartphones 2",
+        "id": 13,
+        "name": "Headphone Wireless 2",
+        "price": 499.06,
+        "stock": 32,
+        "categoryId": 13,
+        "createdAt": "2026-12-06T00:11:52.992Z"
+      },
+      {
+        "description": "Produto de qualidade da categoria Gaming 2",
+        "id": 14,
+        "name": "Gaming Keyboard 2",
+        "price": 536.49,
+        "stock": 33,
+        "categoryId": 14,
+        "createdAt": "2026-12-06T00:10:52.992Z"
+      },
+      {
+        "categoryId": 15,
+        "createdAt": "2026-12-06T00:09:52.992Z",
+        "description": "Produto de qualidade da categoria Books 2",
+        "id": 15,
+        "name": "Monitor 27 2",
+        "price": 573.92,
+        "stock": 34
+      },
+      {
+        "description": "Produto de qualidade da categoria Home 2",
+        "id": 16,
+        "name": "Livro JavaScript 2",
+        "price": 611.35,
+        "stock": 35,
+        "categoryId": 16,
+        "createdAt": "2026-12-06T00:08:52.992Z"
+      },
+      {
+        "id": 17,
+        "name": "Cadeira Ergonomica 2",
+        "price": 648.78,
+        "stock": 36,
+        "categoryId": 17,
+        "createdAt": "2026-12-06T00:07:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 2"
+      },
+      {
+        "stock": 37,
+        "categoryId": 18,
+        "createdAt": "2026-12-06T00:06:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 2",
+        "id": 18,
+        "name": "Camera Digital 2",
+        "price": 686.21
+      },
+      {
+        "price": 723.64,
+        "stock": 38,
+        "categoryId": 19,
+        "createdAt": "2026-12-06T00:05:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 2",
+        "id": 19,
+        "name": "Smart TV 55 2"
+      },
+      {
+        "price": 761.07,
+        "stock": 39,
+        "categoryId": 20,
+        "createdAt": "2026-12-06T00:04:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 2",
+        "id": 20,
+        "name": "Running Shoes 2"
+      },
+      {
+        "categoryId": 21,
+        "createdAt": "2026-12-06T00:03:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 3",
+        "id": 21,
+        "name": "Notebook Pro 15 3",
+        "price": 798.5,
+        "stock": 40
+      },
+      {
+        "price": 835.93,
+        "stock": 41,
+        "categoryId": 22,
+        "createdAt": "2026-12-06T00:02:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 3",
+        "id": 22,
+        "name": "Smartphone X 3"
+      },
+      {
+        "description": "Produto de qualidade da categoria Smartphones 3",
+        "id": 23,
+        "name": "Headphone Wireless 3",
+        "price": 873.36,
+        "stock": 42,
+        "categoryId": 23,
+        "createdAt": "2026-12-06T00:01:52.992Z"
+      },
+      {
+        "description": "Produto de qualidade da categoria Gaming 3",
+        "id": 24,
+        "name": "Gaming Keyboard 3",
+        "price": 910.79,
+        "stock": 43,
+        "categoryId": 24,
+        "createdAt": "2026-12-06T00:00:52.992Z"
+      },
+      {
+        "name": "Monitor 27 3",
+        "price": 948.22,
+        "stock": 44,
+        "categoryId": 25,
+        "createdAt": "2026-12-05T23:59:52.992Z",
+        "description": "Produto de qualidade da categoria Books 3",
+        "id": 25
+      },
+      {
+        "name": "Livro JavaScript 3",
+        "price": 985.65,
+        "stock": 45,
+        "categoryId": 26,
+        "createdAt": "2026-12-05T23:58:52.992Z",
+        "description": "Produto de qualidade da categoria Home 3",
+        "id": 26
+      },
+      {
+        "categoryId": 27,
+        "createdAt": "2026-12-05T23:57:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 3",
+        "id": 27,
+        "name": "Cadeira Ergonomica 3",
+        "price": 1023.08,
+        "stock": 46
+      },
+      {
+        "categoryId": 28,
+        "createdAt": "2026-12-05T23:56:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 3",
+        "id": 28,
+        "name": "Camera Digital 3",
+        "price": 1060.51,
+        "stock": 47
+      },
+      {
+        "price": 1097.94,
+        "stock": 48,
+        "categoryId": 29,
+        "createdAt": "2026-12-05T23:55:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 3",
+        "id": 29,
+        "name": "Smart TV 55 3"
+      },
+      {
+        "price": 1135.37,
+        "stock": 49,
+        "categoryId": 30,
+        "createdAt": "2026-12-05T23:54:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 3",
+        "id": 30,
+        "name": "Running Shoes 3"
+      },
+      {
+        "id": 31,
+        "name": "Notebook Pro 15 4",
+        "price": 1172.8,
+        "stock": 50,
+        "categoryId": 31,
+        "createdAt": "2026-12-05T23:53:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 4"
+      },
+      {
+        "id": 32,
+        "name": "Smartphone X 4",
+        "price": 1210.23,
+        "stock": 51,
+        "categoryId": 32,
+        "createdAt": "2026-12-05T23:52:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 4"
+      },
+      {
+        "stock": 52,
+        "categoryId": 33,
+        "createdAt": "2026-12-05T23:51:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 4",
+        "id": 33,
+        "name": "Headphone Wireless 4",
+        "price": 1247.66
+      },
+      {
+        "price": 1285.09,
+        "stock": 53,
+        "categoryId": 34,
+        "createdAt": "2026-12-05T23:50:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 4",
+        "id": 34,
+        "name": "Gaming Keyboard 4"
+      },
+      {
+        "stock": 54,
+        "categoryId": 35,
+        "createdAt": "2026-12-05T23:49:52.992Z",
+        "description": "Produto de qualidade da categoria Books 4",
+        "id": 35,
+        "name": "Monitor 27 4",
+        "price": 1322.52
+      },
+      {
+        "categoryId": 36,
+        "createdAt": "2026-12-05T23:48:52.992Z",
+        "description": "Produto de qualidade da categoria Home 4",
+        "id": 36,
+        "name": "Livro JavaScript 4",
+        "price": 1359.95,
+        "stock": 55
+      },
+      {
+        "id": 37,
+        "name": "Cadeira Ergonomica 4",
+        "price": 1397.38,
+        "stock": 56,
+        "categoryId": 37,
+        "createdAt": "2026-12-05T23:47:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 4"
+      },
+      {
+        "name": "Camera Digital 4",
+        "price": 1434.81,
+        "stock": 57,
+        "categoryId": 38,
+        "createdAt": "2026-12-05T23:46:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 4",
+        "id": 38
+      },
+      {
+        "price": 1472.24,
+        "stock": 58,
+        "categoryId": 39,
+        "createdAt": "2026-12-05T23:45:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 4",
+        "id": 39,
+        "name": "Smart TV 55 4"
+      },
+      {
+        "id": 40,
+        "name": "Running Shoes 4",
+        "price": 1509.67,
+        "stock": 59,
+        "categoryId": 40,
+        "createdAt": "2026-12-05T23:44:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 4"
+      },
+      {
+        "categoryId": 41,
+        "createdAt": "2026-12-05T23:43:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 5",
+        "id": 41,
+        "name": "Notebook Pro 15 5",
+        "price": 1547.1,
+        "stock": 60
+      },
+      {
+        "id": 42,
+        "name": "Smartphone X 5",
+        "price": 1584.53,
+        "stock": 61,
+        "categoryId": 42,
+        "createdAt": "2026-12-05T23:42:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 5"
+      },
+      {
+        "stock": 62,
+        "categoryId": 43,
+        "createdAt": "2026-12-05T23:41:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 5",
+        "id": 43,
+        "name": "Headphone Wireless 5",
+        "price": 1621.96
+      },
+      {
+        "id": 44,
+        "name": "Gaming Keyboard 5",
+        "price": 1659.39,
+        "stock": 63,
+        "categoryId": 44,
+        "createdAt": "2026-12-05T23:40:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 5"
+      },
+      {
+        "categoryId": 45,
+        "createdAt": "2026-12-05T23:39:52.992Z",
+        "description": "Produto de qualidade da categoria Books 5",
+        "id": 45,
+        "name": "Monitor 27 5",
+        "price": 1696.82,
+        "stock": 64
+      },
+      {
+        "name": "Livro JavaScript 5",
+        "price": 1734.25,
+        "stock": 65,
+        "categoryId": 46,
+        "createdAt": "2026-12-05T23:38:52.992Z",
+        "description": "Produto de qualidade da categoria Home 5",
+        "id": 46
+      },
+      {
+        "price": 1771.68,
+        "stock": 66,
+        "categoryId": 47,
+        "createdAt": "2026-12-05T23:37:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 5",
+        "id": 47,
+        "name": "Cadeira Ergonomica 5"
+      },
+      {
+        "stock": 67,
+        "categoryId": 48,
+        "createdAt": "2026-12-05T23:36:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 5",
+        "id": 48,
+        "name": "Camera Digital 5",
+        "price": 1809.11
+      },
+      {
+        "stock": 68,
+        "categoryId": 49,
+        "createdAt": "2026-12-05T23:35:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 5",
+        "id": 49,
+        "name": "Smart TV 55 5",
+        "price": 1846.54
+      },
+      {
+        "createdAt": "2026-12-05T23:34:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 5",
+        "id": 50,
+        "name": "Running Shoes 5",
+        "price": 1883.97,
+        "stock": 69,
+        "categoryId": 50
+      },
+      {
+        "createdAt": "2026-12-05T23:33:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics",
+        "id": 51,
+        "name": "Notebook Pro 15 6",
+        "price": 1921.4,
+        "stock": 69,
+        "categoryId": 1
+      },
+      {
+        "createdAt": "2026-12-05T23:32:52.992Z",
+        "description": "Produto de qualidade da categoria Computers",
+        "id": 52,
+        "name": "Smartphone X 6",
+        "price": 1958.83,
+        "stock": 71,
+        "categoryId": 2
+      },
+      {
+        "stock": 72,
+        "categoryId": 3,
+        "createdAt": "2026-12-05T23:31:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones",
+        "id": 53,
+        "name": "Headphone Wireless 6",
+        "price": 1996.26
+      },
+      {
+        "price": 2033.69,
+        "stock": 73,
+        "categoryId": 4,
+        "createdAt": "2026-12-05T23:30:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming",
+        "id": 54,
+        "name": "Gaming Keyboard 6"
+      },
+      {
+        "categoryId": 5,
+        "createdAt": "2026-12-05T23:29:52.992Z",
+        "description": "Produto de qualidade da categoria Books",
+        "id": 55,
+        "name": "Monitor 27 6",
+        "price": 2071.12,
+        "stock": 74
+      },
+      {
+        "categoryId": 6,
+        "createdAt": "2026-12-05T23:28:52.992Z",
+        "description": "Produto de qualidade da categoria Home",
+        "id": 56,
+        "name": "Livro JavaScript 6",
+        "price": 2108.55,
+        "stock": 75
+      },
+      {
+        "categoryId": 7,
+        "createdAt": "2026-12-05T23:27:52.992Z",
+        "description": "Produto de qualidade da categoria Sports",
+        "id": 57,
+        "name": "Cadeira Ergonomica 6",
+        "price": 2145.98,
+        "stock": 76
+      },
+      {
+        "description": "Produto de qualidade da categoria Audio",
+        "id": 58,
+        "name": "Camera Digital 6",
+        "price": 2183.41,
+        "stock": 77,
+        "categoryId": 8,
+        "createdAt": "2026-12-05T23:26:52.992Z"
+      },
+      {
+        "name": "Smart TV 55 6",
+        "price": 2220.84,
+        "stock": 78,
+        "categoryId": 9,
+        "createdAt": "2026-12-05T23:25:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen",
+        "id": 59
+      },
+      {
+        "price": 2258.27,
+        "stock": 79,
+        "categoryId": 10,
+        "createdAt": "2026-12-05T23:24:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion",
+        "id": 60,
+        "name": "Running Shoes 6"
+      },
+      {
+        "stock": 80,
+        "categoryId": 11,
+        "createdAt": "2026-12-05T23:23:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 2",
+        "id": 61,
+        "name": "Notebook Pro 15 7",
+        "price": 2295.7
+      },
+      {
+        "stock": 81,
+        "categoryId": 12,
+        "createdAt": "2026-12-05T23:22:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 2",
+        "id": 62,
+        "name": "Smartphone X 7",
+        "price": 2333.13
+      },
+      {
+        "categoryId": 13,
+        "createdAt": "2026-12-05T23:21:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 2",
+        "id": 63,
+        "name": "Headphone Wireless 7",
+        "price": 2370.56,
+        "stock": 82
+      },
+      {
+        "createdAt": "2026-12-05T23:20:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 2",
+        "id": 64,
+        "name": "Gaming Keyboard 7",
+        "price": 2407.99,
+        "stock": 83,
+        "categoryId": 14
+      },
+      {
+        "id": 65,
+        "name": "Monitor 27 7",
+        "price": 2445.42,
+        "stock": 84,
+        "categoryId": 15,
+        "createdAt": "2026-12-05T23:19:52.992Z",
+        "description": "Produto de qualidade da categoria Books 2"
+      },
+      {
+        "createdAt": "2026-12-05T23:18:52.992Z",
+        "description": "Produto de qualidade da categoria Home 2",
+        "id": 66,
+        "name": "Livro JavaScript 7",
+        "price": 2482.85,
+        "stock": 85,
+        "categoryId": 16
+      },
+      {
+        "categoryId": 17,
+        "createdAt": "2026-12-05T23:17:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 2",
+        "id": 67,
+        "name": "Cadeira Ergonomica 7",
+        "price": 2520.28,
+        "stock": 86
+      },
+      {
+        "stock": 87,
+        "categoryId": 18,
+        "createdAt": "2026-12-05T23:16:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 2",
+        "id": 68,
+        "name": "Camera Digital 7",
+        "price": 2557.71
+      },
+      {
+        "categoryId": 19,
+        "createdAt": "2026-12-05T23:15:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 2",
+        "id": 69,
+        "name": "Smart TV 55 7",
+        "price": 2595.14,
+        "stock": 88
+      },
+      {
+        "categoryId": 20,
+        "createdAt": "2026-12-05T23:14:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 2",
+        "id": 70,
+        "name": "Running Shoes 7",
+        "price": 2632.57,
+        "stock": 89
+      },
+      {
+        "categoryId": 21,
+        "createdAt": "2026-12-05T23:13:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 3",
+        "id": 71,
+        "name": "Notebook Pro 15 8",
+        "price": 2670,
+        "stock": 90
+      },
+      {
+        "name": "Smartphone X 8",
+        "price": 2707.43,
+        "stock": 91,
+        "categoryId": 22,
+        "createdAt": "2026-12-05T23:12:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 3",
+        "id": 72
+      },
+      {
+        "categoryId": 23,
+        "createdAt": "2026-12-05T23:11:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 3",
+        "id": 73,
+        "name": "Headphone Wireless 8",
+        "price": 2744.86,
+        "stock": 92
+      },
+      {
+        "stock": 93,
+        "categoryId": 24,
+        "createdAt": "2026-12-05T23:10:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 3",
+        "id": 74,
+        "name": "Gaming Keyboard 8",
+        "price": 2782.29
+      },
+      {
+        "id": 75,
+        "name": "Monitor 27 8",
+        "price": 2819.72,
+        "stock": 94,
+        "categoryId": 25,
+        "createdAt": "2026-12-05T23:09:52.992Z",
+        "description": "Produto de qualidade da categoria Books 3"
+      },
+      {
+        "categoryId": 26,
+        "createdAt": "2026-12-05T23:08:52.992Z",
+        "description": "Produto de qualidade da categoria Home 3",
+        "id": 76,
+        "name": "Livro JavaScript 8",
+        "price": 2857.15,
+        "stock": 95
+      },
+      {
+        "categoryId": 27,
+        "createdAt": "2026-12-05T23:07:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 3",
+        "id": 77,
+        "name": "Cadeira Ergonomica 8",
+        "price": 2894.58,
+        "stock": 96
+      },
+      {
+        "categoryId": 28,
+        "createdAt": "2026-12-05T23:06:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 3",
+        "id": 78,
+        "name": "Camera Digital 8",
+        "price": 2932.01,
+        "stock": 97
+      },
+      {
+        "categoryId": 29,
+        "createdAt": "2026-12-05T23:05:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 3",
+        "id": 79,
+        "name": "Smart TV 55 8",
+        "price": 2969.44,
+        "stock": 98
+      },
+      {
+        "stock": 99,
+        "categoryId": 30,
+        "createdAt": "2026-12-05T23:04:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 3",
+        "id": 80,
+        "name": "Running Shoes 8",
+        "price": 3006.87
+      },
+      {
+        "name": "Notebook Pro 15 9",
+        "price": 3044.3,
+        "stock": 100,
+        "categoryId": 31,
+        "createdAt": "2026-12-05T23:03:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 4",
+        "id": 81
+      },
+      {
+        "categoryId": 32,
+        "createdAt": "2026-12-05T23:02:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 4",
+        "id": 82,
+        "name": "Smartphone X 9",
+        "price": 3081.73,
+        "stock": 101
+      },
+      {
+        "name": "Headphone Wireless 9",
+        "price": 3119.16,
+        "stock": 102,
+        "categoryId": 33,
+        "createdAt": "2026-12-05T23:01:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 4",
+        "id": 83
+      },
+      {
+        "stock": 103,
+        "categoryId": 34,
+        "createdAt": "2026-12-05T23:00:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 4",
+        "id": 84,
+        "name": "Gaming Keyboard 9",
+        "price": 3156.59
+      },
+      {
+        "categoryId": 35,
+        "createdAt": "2026-12-05T22:59:52.992Z",
+        "description": "Produto de qualidade da categoria Books 4",
+        "id": 85,
+        "name": "Monitor 27 9",
+        "price": 3194.02,
+        "stock": 104
+      },
+      {
+        "price": 3231.45,
+        "stock": 105,
+        "categoryId": 36,
+        "createdAt": "2026-12-05T22:58:52.992Z",
+        "description": "Produto de qualidade da categoria Home 4",
+        "id": 86,
+        "name": "Livro JavaScript 9"
+      },
+      {
+        "price": 3268.88,
+        "stock": 106,
+        "categoryId": 37,
+        "createdAt": "2026-12-05T22:57:52.992Z",
+        "description": "Produto de qualidade da categoria Sports 4",
+        "id": 87,
+        "name": "Cadeira Ergonomica 9"
+      },
+      {
+        "categoryId": 38,
+        "createdAt": "2026-12-05T22:56:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 4",
+        "id": 88,
+        "name": "Camera Digital 9",
+        "price": 3306.31,
+        "stock": 107
+      },
+      {
+        "stock": 108,
+        "categoryId": 39,
+        "createdAt": "2026-12-05T22:55:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 4",
+        "id": 89,
+        "name": "Smart TV 55 9",
+        "price": 3343.74
+      },
+      {
+        "categoryId": 40,
+        "createdAt": "2026-12-05T22:54:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 4",
+        "id": 90,
+        "name": "Running Shoes 9",
+        "price": 3381.17,
+        "stock": 109
+      },
+      {
+        "stock": 110,
+        "categoryId": 41,
+        "createdAt": "2026-12-05T22:53:52.992Z",
+        "description": "Produto de qualidade da categoria Electronics 5",
+        "id": 91,
+        "name": "Notebook Pro 15 10",
+        "price": 3418.6
+      },
+      {
+        "price": 3456.03,
+        "stock": 111,
+        "categoryId": 42,
+        "createdAt": "2026-12-05T22:52:52.992Z",
+        "description": "Produto de qualidade da categoria Computers 5",
+        "id": 92,
+        "name": "Smartphone X 10"
+      },
+      {
+        "price": 3493.46,
+        "stock": 112,
+        "categoryId": 43,
+        "createdAt": "2026-12-05T22:51:52.992Z",
+        "description": "Produto de qualidade da categoria Smartphones 5",
+        "id": 93,
+        "name": "Headphone Wireless 10"
+      },
+      {
+        "name": "Gaming Keyboard 10",
+        "price": 3530.89,
+        "stock": 113,
+        "categoryId": 44,
+        "createdAt": "2026-12-05T22:50:52.992Z",
+        "description": "Produto de qualidade da categoria Gaming 5",
+        "id": 94
+      },
+      {
+        "id": 95,
+        "name": "Monitor 27 10",
+        "price": 3568.32,
+        "stock": 114,
+        "categoryId": 45,
+        "createdAt": "2026-12-05T22:49:52.992Z",
+        "description": "Produto de qualidade da categoria Books 5"
+      },
+      {
+        "id": 96,
+        "name": "Livro JavaScript 10",
+        "price": 3605.75,
+        "stock": 115,
+        "categoryId": 46,
+        "createdAt": "2026-12-05T22:48:52.992Z",
+        "description": "Produto de qualidade da categoria Home 5"
+      },
+      {
+        "description": "Produto de qualidade da categoria Sports 5",
+        "id": 97,
+        "name": "Cadeira Ergonomica 10",
+        "price": 3643.18,
+        "stock": 116,
+        "categoryId": 47,
+        "createdAt": "2026-12-05T22:47:52.992Z"
+      },
+      {
+        "stock": 117,
+        "categoryId": 48,
+        "createdAt": "2026-12-05T22:46:52.992Z",
+        "description": "Produto de qualidade da categoria Audio 5",
+        "id": 98,
+        "name": "Camera Digital 10",
+        "price": 3680.61
+      },
+      {
+        "price": 3718.04,
+        "stock": 118,
+        "categoryId": 49,
+        "createdAt": "2026-12-05T22:45:52.992Z",
+        "description": "Produto de qualidade da categoria Kitchen 5",
+        "id": 99,
+        "name": "Smart TV 55 10"
+      },
+      {
+        "name": "Running Shoes 10",
+        "price": 3755.47,
+        "stock": 119,
+        "categoryId": 50,
+        "createdAt": "2026-12-05T22:44:52.992Z",
+        "description": "Produto de qualidade da categoria Fashion 5",
+        "id": 100
+      }
+    ]
+  },
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "setup",
+        "path": "::setup",
+        "id": "5c0f8025f7e0b6654089e5b00e950f1a",
+        "groups": [],
+        "checks": []
+      },
+      {
+        "groups": [],
+        "checks": [
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "auth_register: status esperado",
+            "path": "::cadastro e autenticacao::auth_register: status esperado",
+            "id": "0aeb083aa6380f72e3c36d50a7c8ce68"
+          },
+          {
+            "fails": 0,
+            "name": "auth_register: JSON valido",
+            "path": "::cadastro e autenticacao::auth_register: JSON valido",
+            "id": "46223adb7590ade4181344b5ecb10fd0",
+            "passes": 120
+          },
+          {
+            "name": "auth_register: usuario criado",
+            "path": "::cadastro e autenticacao::auth_register: usuario criado",
+            "id": "c62750a5100a4ef8fc8930ce938c23ce",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "auth_login: status esperado",
+            "path": "::cadastro e autenticacao::auth_login: status esperado",
+            "id": "7c53bb3dfd80b81a7d4291af53900af1",
+            "passes": 120
+          },
+          {
+            "name": "auth_login: JSON valido",
+            "path": "::cadastro e autenticacao::auth_login: JSON valido",
+            "id": "e886810d5df3afce6051c4b980235a37",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "auth_login: token JWT presente",
+            "path": "::cadastro e autenticacao::auth_login: token JWT presente",
+            "id": "cf6c0aa61d1766eca7afad0f5eaf50c9",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "auth_me: status esperado",
+            "path": "::cadastro e autenticacao::auth_me: status esperado",
+            "id": "8e9ba1561d6db643f17f89f95bcf7de2",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "auth_me: JSON valido",
+            "path": "::cadastro e autenticacao::auth_me: JSON valido",
+            "id": "c6f71548749e67d7b09ed1b31efe829f"
+          },
+          {
+            "name": "auth_me: email corresponde",
+            "path": "::cadastro e autenticacao::auth_me: email corresponde",
+            "id": "a435a96eafcf1d170a34421b7fba125a",
+            "passes": 120,
+            "fails": 0
+          }
+        ],
+        "name": "cadastro e autenticacao",
+        "path": "::cadastro e autenticacao",
+        "id": "dbb7ec4b585fc946fc69edf52768f4ba"
+      },
+      {
+        "name": "navegacao e busca",
+        "path": "::navegacao e busca",
+        "id": "55fe5e4b21d1d17214e2d2397dbddfdb",
+        "groups": [],
+        "checks": [
+          {
+            "id": "74f917939d7faa886627db0c201b205a",
+            "passes": 120,
+            "fails": 0,
+            "name": "categories: status esperado",
+            "path": "::navegacao e busca::categories: status esperado"
+          },
+          {
+            "name": "categories: JSON valido",
+            "path": "::navegacao e busca::categories: JSON valido",
+            "id": "073294b3ff6b07b55620bfd6591be6f1",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "categories: lista existe",
+            "path": "::navegacao e busca::categories: lista existe",
+            "id": "e3a90648d6de175f4e52c3dba2ab69e5",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "id": "0239589892c57c9624a9e17ab1e273e5",
+            "passes": 120,
+            "fails": 0,
+            "name": "products: status esperado",
+            "path": "::navegacao e busca::products: status esperado"
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "products: JSON valido",
+            "path": "::navegacao e busca::products: JSON valido",
+            "id": "caa7382cb727d8184ed540298393615a"
+          },
+          {
+            "name": "products: itens existem",
+            "path": "::navegacao e busca::products: itens existem",
+            "id": "0111db0c0e246a4f5616a913dcd2afe2",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "product_search: status esperado",
+            "path": "::navegacao e busca::product_search: status esperado",
+            "id": "68945b505131d05639281881122706ef"
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "product_search: JSON valido",
+            "path": "::navegacao e busca::product_search: JSON valido",
+            "id": "280d95a5f42b4f6e31143903212c82c7"
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "product_search: lista existe",
+            "path": "::navegacao e busca::product_search: lista existe",
+            "id": "c324069fc9549b16832410aedf09d705"
+          },
+          {
+            "name": "product_detail: status esperado",
+            "path": "::navegacao e busca::product_detail: status esperado",
+            "id": "c55db9e6a451bce06d9eb77c85ac760b",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "id": "8f4f5c6639a128a7e070902f0c802fb2",
+            "passes": 120,
+            "fails": 0,
+            "name": "product_detail: JSON valido",
+            "path": "::navegacao e busca::product_detail: JSON valido"
+          },
+          {
+            "passes": 120,
+            "fails": 0,
+            "name": "product_detail: id corresponde",
+            "path": "::navegacao e busca::product_detail: id corresponde",
+            "id": "95931c0a03da4673d26dff20c7441f14"
+          },
+          {
+            "name": "product_stock: status esperado",
+            "path": "::navegacao e busca::product_stock: status esperado",
+            "id": "d8153bd8383dcb90dc52c916fd9226bb",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "product_stock: JSON valido",
+            "path": "::navegacao e busca::product_stock: JSON valido",
+            "id": "8977163a08697dfde37b10e0d17eab96",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "product_stock: estoque presente",
+            "path": "::navegacao e busca::product_stock: estoque presente",
+            "id": "ebc64e57955b1eecfc613f0d7850ecc9",
+            "passes": 120
+          }
+        ]
+      },
+      {
+        "name": "jornada de compra",
+        "path": "::jornada de compra",
+        "id": "503b108e45fee5debab90ecf3946fa86",
+        "groups": [],
+        "checks": [
+          {
+            "id": "9a695d215f362736bd51ddd26b71458d",
+            "passes": 120,
+            "fails": 0,
+            "name": "cart_add: status esperado",
+            "path": "::jornada de compra::cart_add: status esperado"
+          },
+          {
+            "name": "cart_add: JSON valido",
+            "path": "::jornada de compra::cart_add: JSON valido",
+            "id": "be5fa98a6458799c62c95bf9df065640",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "path": "::jornada de compra::cart_add: item adicionado ao carrinho",
+            "id": "eddd646c1815dc7b51d38a22bc7960c0",
+            "passes": 120,
+            "fails": 0,
+            "name": "cart_add: item adicionado ao carrinho"
+          },
+          {
+            "name": "cart_get: status esperado",
+            "path": "::jornada de compra::cart_get: status esperado",
+            "id": "cef0db7c674c3d3f6a9e93bff7e0337a",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "cart_get: JSON valido",
+            "path": "::jornada de compra::cart_get: JSON valido",
+            "id": "f5ccdbfe421a9c2ab3b79617de422cd7",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "name": "cart_get: itens presentes",
+            "path": "::jornada de compra::cart_get: itens presentes",
+            "id": "40a7602a8790fad0ef061fcf4feaf774",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "id": "513ffe07ea3a1ca7ac2e15dcc4875546",
+            "passes": 9,
+            "fails": 111,
+            "name": "order_create: status esperado",
+            "path": "::jornada de compra::order_create: status esperado"
+          },
+          {
+            "name": "order_create: JSON valido",
+            "path": "::jornada de compra::order_create: JSON valido",
+            "id": "2af8952658054c6482eddd0f0c9e3114",
+            "passes": 120,
+            "fails": 0
+          },
+          {
+            "fails": 111,
+            "name": "order_create: pedido criado",
+            "path": "::jornada de compra::order_create: pedido criado",
+            "id": "650a8c891af26901666d2be3132402ef",
+            "passes": 9
+          },
+          {
+            "name": "order_get: status esperado",
+            "path": "::jornada de compra::order_get: status esperado",
+            "id": "c735592597a20ac9257de6e481d634c7",
+            "passes": 9,
+            "fails": 0
+          },
+          {
+            "id": "583f775ac006a6277b66ebcf884baa91",
+            "passes": 9,
+            "fails": 0,
+            "name": "order_get: JSON valido",
+            "path": "::jornada de compra::order_get: JSON valido"
+          },
+          {
+            "name": "order_get: id corresponde",
+            "path": "::jornada de compra::order_get: id corresponde",
+            "id": "26fc328fa9ef25448008fa8db15b8b11",
+            "passes": 9,
+            "fails": 0
+          }
+        ]
+      }
+    ],
+    "checks": [],
+    "name": ""
+  },
+  "options": {
+    "summaryTimeUnit": "",
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)",
+      "p(99)"
+    ]
+  }
+}

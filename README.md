@@ -1,14 +1,14 @@
-# Testes de Performance E-commerce com Grafana k6
+# Testes de Performance de E-commerce com Grafana k6
 
-Projeto de automacao de testes de performance para a disciplina de Automacao de Testes de Performance da Pos-Graduacao em Automacao de Testes de Software.
+Projeto de automação de testes de performance para a disciplina de Automação de Testes de Performance da Pós-Graduação em Automação de Testes de Software.
 
 ## Objetivo
 
-Avaliar a API REST de eCommerce por meio de testes de smoke, carga fechada, carga aberta e execucoes completas, validando desempenho, disponibilidade, integridade funcional e aderencia a um SLO de 400 ms.
+Avaliar a API REST de e-commerce por meio de testes de smoke, carga fechada, carga aberta e execuções completas, validando desempenho, disponibilidade, integridade funcional e aderência a um SLO de 400 ms.
 
-## Contexto academico
+## Contexto acadêmico
 
-Este projeto aplica conceitos de performance test: stages, think time, checks, thresholds, correlacao de dados, SharedArray, setup, metricas customizadas, ramping-vus e constant-arrival-rate.
+Este projeto aplica conceitos de testes de performance: stages, think time, checks, thresholds, correlação de dados, SharedArray, setup, métricas customizadas, ramping-vus e constant-arrival-rate.
 
 ## Tecnologias utilizadas
 
@@ -20,29 +20,29 @@ Este projeto aplica conceitos de performance test: stages, think time, checks, t
 
 ## API utilizada
 
-A API oficial utilizada e [tiagotaq/ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api). O codigo foi clonado em `src/ecommerce_performance_lab_api/` e nao foi alterado.
+A API oficial utilizada é [tiagotaq/ecommerce_performance_lab_api](https://github.com/tiagotaq/ecommerce_performance_lab_api). Seu código original está versionado diretamente em `src/ecommerce_performance_lab_api/`, sem submódulo ou gitlink, e não foi alterado.
 
-A documentacao original preservada da API esta em [src/ecommerce_performance_lab_api/README.md](src/ecommerce_performance_lab_api/README.md). Ela contem os exemplos `npm install`, `npm start`, `npm run dev`, `npm test`, autenticacao e chamadas curl. O contrato tambem esta disponivel no Swagger e no OpenAPI JSON.
+A documentação original preservada da API está em [src/ecommerce_performance_lab_api/README.md](src/ecommerce_performance_lab_api/README.md). Ela contém os exemplos `npm install`, `npm start`, `npm run dev`, `npm test`, autenticação e chamadas curl. O contrato também está disponível no Swagger e no OpenAPI JSON.
 
 Endpoints usados nos fluxos:
 
-| Metodo | Rota | Acesso |
+| Método | Rota | Acesso |
 |---|---|---|
-| GET | `/status` | Publico |
-| POST | `/auth/register` | Publico; `name`, `email`, `password` |
-| POST | `/auth/login` | Publico; `email`, `password` |
+| GET | `/status` | Público |
+| POST | `/auth/register` | Público; `name`, `email`, `password` |
+| POST | `/auth/login` | Público; `email`, `password` |
 | GET | `/auth/me` | JWT Bearer |
-| GET | `/categories` | Publico |
-| GET | `/products` | Publico; filtros e paginacao |
-| GET | `/search/products` | Publico; parametro `q` e filtros |
-| GET | `/products/:id` | Publico |
-| GET | `/products/:id/stock` | Publico |
+| GET | `/categories` | Público |
+| GET | `/products` | Público; filtros e paginação |
+| GET | `/search/products` | Público; parâmetro `q` e filtros |
+| GET | `/products/:id` | Público |
+| GET | `/products/:id/stock` | Público |
 | POST | `/cart/items` | JWT Bearer; `productId`, `quantity` |
 | GET | `/cart` | JWT Bearer |
 | POST | `/orders` | JWT Bearer |
 | GET | `/orders/:id` | JWT Bearer |
 
-## Pre-requisitos
+## Pré-requisitos
 
 ### Windows com PowerShell
 
@@ -56,7 +56,7 @@ npm --version
 k6 version
 ```
 
-## Instalacao
+## Instalação
 
 Na raiz do projeto:
 
@@ -65,21 +65,17 @@ npm ci
 npm run api:install
 ```
 
-O segundo comando instala as dependencias da API preservadas no projeto.
+O primeiro comando instala as dependências da raiz; o segundo instala as dependências da API incluída no repositório. Esses passos também são aplicáveis após uma clonagem limpa.
 
-Comandos originais da API registrados no README do repositório:
+Para iniciar a API incluída:
 
 ```powershell
-Set-Location src/ecommerce_performance_lab_api
-npm install
-npm start
-npm run dev
-npm test
+npm run api:start
 ```
 
-O serviço inicia em `http://localhost:3000`; o Swagger fica em `http://localhost:3000/api-docs` e a especificacao OpenAPI em `http://localhost:3000/api-docs/openapi.json`.
+O serviço inicia em `http://localhost:3000`; o Swagger fica em `http://localhost:3000/api-docs` e a especificação OpenAPI em `http://localhost:3000/api-docs/openapi.json`. Os comandos originais `npm start`, `npm run dev` e `npm test` também podem ser executados dentro da pasta da API.
 
-## Configuracao do ambiente
+## Configuração do ambiente
 
 Inicie a API:
 
@@ -87,96 +83,98 @@ Inicie a API:
 npm run api:start
 ```
 
-A API local sera disponibilizada em `http://localhost:3000`. Swagger: `http://localhost:3000/api-docs`.
+A API local será disponibilizada em `http://localhost:3000`. Swagger: `http://localhost:3000/api-docs`.
 
-Credenciais locais padrao:
+Credenciais locais padrão:
 
-- Email: `admin@ecommerce.local`
+- E-mail: `admin@ecommerce.local`
 - Senha: `123456`
 
-Nao use credenciais reais. Estas sao apenas credenciais locais da API didatica.
+Não use credenciais reais. Estas são apenas credenciais locais da API didática.
 
 ## Estrutura do projeto
 
 ```text
-src/ecommerce_performance_lab_api/  codigo original da API
-test/k6/config/                     ambiente, cenarios e thresholds
+src/ecommerce_performance_lab_api/  código original da API
+test/k6/config/                     ambiente, cenários e thresholds
 test/k6/data/                       massa JSON
-test/k6/services/                   requisicoes HTTP por dominio
+test/k6/services/                   requisições HTTP por domínio
 test/k6/scenarios/                  fluxos fechados e abertos
-test/k6/utils/                      dados, espera, respostas e selecao de produto
-test/k6/diagnostics.test.js          carga diagnostica por endpoint
-test/k6/metrics/                    metricas customizadas
-test/k6/reports/                    evidencias e analise
+test/k6/utils/                      dados, espera, respostas e seleção de produto
+test/k6/diagnostics.test.js          carga diagnóstica por endpoint
+test/k6/metrics/                    métricas customizadas
+test/k6/reports/                    evidências e análise
 test/k6/smoke.test.js               smoke test
 test/k6/performance.test.js         teste principal
 ```
 
-## Fluxos de negocio
+## Fluxos de negócio
 
-### Cadastro e autenticacao
+### Cadastro e autenticação
 
-Gera usuario unico, registra, valida o cadastro, faz login, extrai o JWT e consulta `/auth/me`.
+Gera usuário único, registra, valida o cadastro, faz login, extrai o JWT e consulta `/auth/me`.
 
-### Navegacao e busca
+### Navegação e busca
 
 Lista categorias e produtos, usa a massa externa em `/search/products`, extrai dinamicamente um ID e consulta detalhe e estoque.
 
 ### Jornada de compra
 
-Usa um usuario autenticado unico, lista produtos, seleciona um produto com estoque, adiciona ao carrinho, consulta o carrinho, cria o pedido e consulta o pedido pelo ID retornado.
+Usa um usuário autenticado único, lista produtos, seleciona um produto com estoque, adiciona ao carrinho, consulta o carrinho, cria o pedido e consulta o pedido pelo ID retornado.
 
-## Estrategia de testes de performance
+## Estratégia de testes de performance
 
-- Smoke test com carga minima
+- Smoke test com carga mínima
 - Modelo fechado para medir comportamento com VUs
 - Modelo aberto para medir taxa de chegada
-- Execucao completa sequencial para evitar interferencia
+- Execução completa sequencial para evitar interferência
 - Thresholds globais e por endpoint
 
 ## Modelo de carga fechado
 
-`ramping-vus` utiliza ramp-up de 30 segundos ate 10 VUs, carga estabilizada por 150 segundos e ramp-down de 30 segundos ate 0 VUs.
+`ramping-vus` utiliza ramp-up de 30 segundos até 10 VUs, carga estabilizada por 150 segundos e ramp-down de 30 segundos até 0 VUs.
 
 ## Modelo de carga aberto
 
-`constant-arrival-rate` planeja 5 iteracoes por segundo por 120 segundos, com 10 VUs prealocados e ate 30 VUs. Iteracoes por segundo nao representam diretamente requisicoes por segundo, pois uma iteracao pode emitir varias requisicoes.
+`constant-arrival-rate` planeja 5 iterações por segundo por 120 segundos, com 10 VUs pré-alocados e até 30 VUs. Iterações por segundo não representam diretamente requisições por segundo, pois uma iteração pode emitir várias requisições.
 
-## SLO e criterios de aceitacao
+## SLO e critérios de aceitação
 
-- Latencia operada por `http_req_waiting`: p95 <= 400 ms
-- Duracao de requisicao: p95 <= 400 ms como criterio complementar
+- Latência até o primeiro byte (TTFB), medida por `http_req_waiting`: p95 <= 400 ms
+- Duração total da requisição, medida por `http_req_duration`: p95 <= 400 ms como critério complementar
 - Taxa de erros HTTP < 1%
 - Taxa de sucesso dos checks >= 99%
-- Zero iteracoes descartadas no modelo aberto
-- Thresholds individuais por endpoint com tags estaveis
+- Zero iterações descartadas no modelo aberto
+- Thresholds individuais por endpoint com tags estáveis
 
-Estes percentuais e a taxa de erro foram adotados pelo projeto por nao terem sido especificados pelo enunciado academico.
+`http_req_waiting` mede o tempo de espera até o primeiro byte da resposta (TTFB); `http_req_duration` mede o tempo total de envio, espera e recebimento da requisição, excluindo bloqueio, conexão e negociação TLS. Os percentuais e a taxa de erro foram adotados pelo projeto por não terem sido especificados pelo enunciado acadêmico.
 
-## Metricas customizadas
+## Métricas customizadas
 
 - `registration_duration`: Trend
 - `login_duration`: Trend
 - `product_search_duration`: Trend
 - `checkout_duration`: Trend
-- `registration_success_rate`: Rate
-- `checkout_success_rate`: Rate
+- `registration_success_rate`: Rate, com uma amostra por iteração executada
+- `checkout_success_rate`: Rate, com uma amostra por iteração executada; falhas de autenticação, ausência de produto, inclusão no carrinho, consulta do carrinho ou criação de pedido contam como insucesso
 - `successful_registrations`: Counter
 - `successful_orders`: Counter
 - `business_errors`: Counter
-- `active_cart_items`: Gauge
+- `active_cart_items`: Gauge com a quantidade de itens efetivamente retornada por `GET /cart` após uma inclusão bem-sucedida
 
-## Variaveis de ambiente
+Os fluxos registram `false` em `checkout_success_rate` antes de cada retorno antecipado. Assim, iterações que não chegam à criação do pedido não desaparecem do denominador da métrica.
 
-| Variavel | Padrao | Uso |
+## Variáveis de ambiente
+
+| Variável | Padrão | Uso |
 |---|---|---|
 | `BASE_URL` | `http://localhost:3000` | URL da API |
-| `VUS` | `10` | Usuarios virtuais |
-| `RATE` | `5` | Iteracoes por segundo |
+| `VUS` | `10` | Usuários virtuais |
+| `RATE` | `5` | Iterações por segundo |
 | `ADMIN_EMAIL` | `admin@ecommerce.local` | Login administrativo inicial |
-| `ADMIN_PASSWORD` | `123456` | Senha didatica inicial |
+| `ADMIN_PASSWORD` | `123456` | Senha didática inicial |
 | `TEST_PROFILE` | `closed` | closed, open ou all |
-| `SLO_MS` | `400` | SLO de latencia |
+| `SLO_MS` | `400` | SLO de latência |
 
 Exemplo no PowerShell:
 
@@ -184,7 +182,7 @@ Exemplo no PowerShell:
 k6 run -e BASE_URL=http://localhost:3000 -e VUS=10 -e RATE=5 -e TEST_PROFILE=open test/k6/performance.test.js
 ```
 
-## Comandos de execucao
+## Comandos de execução
 
 Smoke:
 
@@ -207,7 +205,7 @@ npm run test:open
 k6 run -e TEST_PROFILE=open test/k6/performance.test.js
 ```
 
-Execucao completa:
+Execução completa:
 
 ```powershell
 npm run test:all
@@ -220,169 +218,175 @@ Testes originais da API:
 npm run api:test
 ```
 
-## Geracao de relatórios
+## Geração de relatórios
 
-`handleSummary()` gera em `test/k6/reports/`:
+`handleSummary()` gera arquivos próprios para cada perfil em `test/k6/reports/`, sem sobrescrever os resultados dos outros perfis:
 
-- `summary.json`
-- `summary.html`
-- resumo no terminal
+- `summary-closed.json` e `summary-closed.html`
+- `summary-open.json` e `summary-open.html`
+- `summary-all.json` e `summary-all.html`
+- resumo de métricas e resultado de cada threshold no terminal
 
-Os thresholds com falha retornam codigo de erro no k6 e nao sao removidos ou flexibilizados.
+Os arquivos históricos `summary.json` e `summary.html` permanecem preservados. Thresholds reprovados retornam código de erro no k6 e não são removidos ou flexibilizados.
 
-## Analise dos resultados
+## Análise dos resultados
 
-Os resultados reais devem ser registrados em [test/k6/reports/analysis.md](test/k6/reports/analysis.md). Nao inventar resultados, nem confundir sintomas da API com causas.
+Os resultados reais devem ser registrados em [test/k6/reports/analysis.md](test/k6/reports/analysis.md). Não invente resultados nem confunda sintomas da API com causas.
 
-## Investigacao do bonus
+## Investigação do bônus
 
-Os requests diagnosticos usam tags estaveis em `endpoint`, sem IDs, tokens ou dados pessoais. Cada endpoint foi testado isoladamente para que os resultados individuais nao fossem escondidos pelas metricas globais. A analise considera media, mediana, p90, p95, p99, maximo, throughput, erros HTTP e iteracoes descartadas.
+As requisições diagnósticas usam tags estáveis em `endpoint`, sem IDs, tokens ou dados pessoais. Cada endpoint foi testado isoladamente para que os resultados individuais não fossem escondidos pelas métricas globais. A análise considera média, mediana, p90, p95, p99, máximo, throughput, erros HTTP e iterações descartadas.
 
-Para investigar separadamente os endpoints lentos preparados pela API didatica, execute os testes diagnosticos somente contra a instancia local autorizada. A taxa padrao de 65 requisicoes por segundo ultrapassa os limites de carga documentados pelo laboratorio e pode fazer os thresholds falharem de proposito:
+Para investigar separadamente os endpoints lentos preparados pela API didática, execute os testes diagnósticos somente contra a instância local. A taxa padrão de 65 iterações por segundo ultrapassa os limites de carga documentados pelo laboratório e pode fazer os thresholds falharem intencionalmente:
 
 ```powershell
 npm run diagnostic:products
 npm run diagnostic:search
 ```
 
-Cada execucao dura 15 segundos e envia uma requisicao por iteracao. Os thresholds individuais avaliam `http_req_waiting` e `http_req_duration` com `p(95)<=400 ms`, alem de erros HTTP e iteracoes descartadas.
+Cada execução dura 15 segundos e envia uma requisição por iteração. Os thresholds individuais avaliam separadamente:
 
-### Endpoints que demonstram o bonus
+- `http_req_waiting`: latência até o primeiro byte da resposta (TTFB).
+- `http_req_duration`: duração total da requisição, excluindo bloqueio, conexão e negociação TLS.
+- Erros HTTP e iterações descartadas.
 
-Nesta execucao local, ambos os endpoints responderam HTTP 200, mas excederam o SLO de latencia. A taxa configurada foi de 65 iteracoes/s por 15 segundos; nao houve iteracoes descartadas.
+### Endpoints que demonstram o bônus
 
-| Endpoint | Requisicoes | Throughput observado | p95 | p99 | Maximo | Threshold de latencia |
+Nesta execução local, ambos os endpoints responderam HTTP 200, mas excederam o SLO de latência. A taxa configurada foi de 65 iterações/s por 15 segundos; não houve iterações descartadas.
+
+| Endpoint | Requisições | Throughput observado | `http_req_waiting` p95 / p99 | `http_req_duration` p95 / p99 | Máximo total | Threshold p95 |
 |---|---:|---:|---:|---:|---:|---|
-| `GET /products` | 977 (inclui setup) | 61,73 req/s | 814,11 ms | 815,13 ms | 815,76 ms | **Violado** (`p(95)<=400 ms`) |
-| `GET /search/products` | 977 (inclui setup) | 57,39 req/s | 2016,46 ms | 2017,65 ms | 2018,62 ms | **Violado** (`p(95)<=400 ms`) |
+| `GET /products` | 977 (inclui setup) | 61,73 req/s | 814,11 / 815,13 ms | 814,11 / 815,13 ms | 815,76 ms | **Violado** (`<=400 ms`) |
+| `GET /search/products` | 977 (inclui setup) | 57,39 req/s | 2016,32 / 2017,19 ms | 2016,46 / 2017,65 ms | 2018,62 ms | **Violado** (`<=400 ms`) |
 
-Esses dois endpoints sao os problemas de latencia usados para comprovar o bonus. As evidencias detalhadas estao em [diagnostic-products-analysis.json](test/k6/reports/diagnostic-products-analysis.json) e [diagnostic-product_search-analysis.json](test/k6/reports/diagnostic-product_search-analysis.json).
+Esses dois endpoints são os problemas de latência usados para comprovar o bônus. As evidências detalhadas, com as duas métricas separadas, estão em [diagnostic-products-analysis.json](test/k6/reports/diagnostic-products-analysis.json) e [diagnostic-product_search-analysis.json](test/k6/reports/diagnostic-product_search-analysis.json); os dados brutos estão em [diagnostic-products.json](test/k6/reports/diagnostic-products.json) e [diagnostic-product_search.json](test/k6/reports/diagnostic-product_search.json).
 
-Foi observado tambem um problema de erro, separado dos dois endpoints acima: `POST /orders` respondeu HTTP 503 em 552 de 601 tentativas no modelo aberto (91,85% de falhas por endpoint) e em 278 de 328 no modelo fechado (84,76%). No fluxo aberto, o threshold de erro individual `rate<0.01` para `order_create` foi violado.
+Foi observado também um problema de erro, separado dos dois endpoints acima: `POST /orders` respondeu HTTP 503 em 552 de 601 tentativas no modelo aberto (91,85% de falhas por endpoint) e em 278 de 328 no modelo fechado (84,76%). No fluxo aberto, o threshold individual `rate<0.01` para `order_create` foi violado. O resultado combinado está preservado em [summary.json](test/k6/reports/summary.json), e a análise dos três endpoints está em [test/k6/reports/analysis.md](test/k6/reports/analysis.md).
 
-**Sintoma nao e causa:** os tempos, status e thresholds acima sao observacoes dos testes. A implementacao original da API associa `/products` ao perfil `gradual-latency` (800 ms quando a taxa global passa de 60 req/s), `/search/products` ao perfil `abrupt-latency` (2 s acima de 60 req/s) e `/orders` ao perfil `abrupt-errors` (90% de erro acima de 10 req/s). Essas configuracoes sao causas provaveis indicadas pelo codigo original; a API nao foi alterada.
+**Sintoma não é causa:** os tempos, status e thresholds acima são observações dos testes. A implementação original da API associa `/products` ao perfil `gradual-latency` (800 ms quando a taxa global passa de 60 req/s), `/search/products` ao perfil `abrupt-latency` (2 s acima de 60 req/s) e `/orders` ao perfil `abrupt-errors` (90% de erro acima de 10 req/s). Essas configurações são causas prováveis indicadas pelo código original; a API não foi alterada.
 
-O codigo de saida 99 do k6 nesses testes indica que os thresholds sinalizaram os problemas encontrados. O resultado nao deve ser corrigido reduzindo ou removendo os limites. Para alterar a taxa diagnostica, por exemplo: `k6 run -e DIAGNOSTIC_ENDPOINT=products -e DIAGNOSTIC_RATE=65 test/k6/diagnostics.test.js`. A configuracao e os resultados das demais execucoes estao em [test/k6/reports/analysis.md](test/k6/reports/analysis.md).
+O código de saída 99 do k6 nesses testes indica que os thresholds sinalizaram os problemas encontrados. O resultado não deve ser corrigido reduzindo ou removendo os limites. Para alterar a taxa diagnóstica, por exemplo: `k6 run -e DIAGNOSTIC_ENDPOINT=products -e DIAGNOSTIC_RATE=65 test/k6/diagnostics.test.js`.
 
-## Conceitos obrigatorios implementados
+## Conceitos obrigatórios implementados
 
 ### 1. Ramp-up e Ramp-down
 
-- **O que e:** crescimento e reducao gradual da carga.
-- **Por que:** representa a entrada e saida natural dos usuarios.
+- **O que é:** crescimento e redução gradual da carga.
+- **Por que:** representa a entrada e saída natural dos usuários.
 - **Como:** stages no executor ramping-vus.
 - **Arquivo:** [test/k6/config/scenarios.js](test/k6/config/scenarios.js)
 - **Trecho:** `closedScenario` com stages de 30s, 150s e 30s.
 
 ### 2. Think Time
 
-- **O que e:** pausa entre acoes no modelo fechado.
-- **Por que:** aproxima o fluxo de um usuario real.
-- **Como:** sleep com intervalo aleatorio.
+- **O que é:** pausa entre ações no modelo fechado.
+- **Por que:** aproxima o fluxo de um usuário real.
+- **Como:** sleep com intervalo aleatório.
 - **Arquivo:** [test/k6/utils/thinkTime.js](test/k6/utils/thinkTime.js)
 - **Trecho:** `sleepBetween()`.
 
 ### 3. Checks
 
-- **O que e:** validacoes de status, JSON e conteudo.
+- **O que é:** validações de status, JSON e conteúdo.
 - **Por que:** separa falhas funcionais de falhas de desempenho.
-- **Como:** `checkResponse()` valida status, JSON e expressoes de negocio.
+- **Como:** `checkResponse()` valida status, JSON e expressões de negócio; no modelo aberto, a inclusão no carrinho exige HTTP 201 e itens retornados.
 - **Arquivo:** [test/k6/utils/responseUtils.js](test/k6/utils/responseUtils.js)
+- **Carrinho no modelo aberto:** [test/k6/scenarios/openModel.js](test/k6/scenarios/openModel.js)
 
 ### 4. Thresholds
 
-- **O que e:** criterios automatizados de aceitacao.
-- **Por que:** transforma SLO em avaliacao objetiva.
-- **Como:** p95 de duracao e espera, erro HTTP, checks e metrica customizada.
+- **O que é:** critérios automatizados de aceitação.
+- **Por que:** transforma SLO em avaliação objetiva.
+- **Como:** p95 de TTFB e duração, erro HTTP, checks e métricas customizadas.
 - **Arquivo:** [test/k6/config/thresholds.js](test/k6/config/thresholds.js)
 
-### 5. Dados unicos
+### 5. Dados únicos
 
-- **O que e:** identificacao unica por execucao, cenario, VU e iteracao.
+- **O que é:** identificação única por execução, cenário, VU e iteração.
 - **Por que:** evita conflitos de e-mail no cadastro.
-- **Como:** e-mail sintetico com timestamp.
+- **Como:** e-mail sintético com timestamp.
 - **Arquivo:** [test/k6/utils/dataGenerator.js](test/k6/utils/dataGenerator.js)
 - **Trecho:** `generateUniqueUser()`.
-- **Identificador do VU:** `__VU` e numerico no runtime do k6 e e combinado com `__ITER`.
+- **Identificador do VU:** `__VU` é numérico no runtime do k6 e é combinado com `__ITER`.
 
 ### 6. Reaproveitamento de dados
 
-- **O que e:** correlacao entre respostas e requisicoes futuras.
-- **Por que:** evita IDs fixos e testa dependencias reais.
-- **Como:** JWT, IDs de produtos e IDs de pedidos sao extraidos e reutilizados.
+- **O que é:** correlação entre respostas e requisições futuras.
+- **Por que:** evita IDs fixos e testa dependências reais.
+- **Como:** JWT, IDs de produtos e IDs de pedidos são extraídos e reutilizados.
 - **Arquivos:** [test/k6/scenarios/closedModel.js](test/k6/scenarios/closedModel.js), [test/k6/scenarios/openModel.js](test/k6/scenarios/openModel.js)
-- **Estoque:** [test/k6/utils/productSelector.js](test/k6/utils/productSelector.js) alterna produtos disponiveis para reduzir a exaustao causada pelo proprio teste.
+- **Estoque:** [test/k6/utils/productSelector.js](test/k6/utils/productSelector.js) alterna produtos disponíveis para reduzir a exaustão causada pelo próprio teste.
 
-### 7. Variaveis de ambiente
+### 7. Variáveis de ambiente
 
-- **O que e:** parametrizacao por `__ENV`.
-- **Por que:** permite reutilizacao sem alterar codigo.
-- **Como:** validacao numerica e valores padrao.
+- **O que é:** parametrização por `__ENV`.
+- **Por que:** permite reutilização sem alterar código.
+- **Como:** validação numérica e valores padrão.
 - **Arquivo:** [test/k6/config/environment.js](test/k6/config/environment.js)
 
 ### 8. SharedArray e Data-Driven
 
-- **O que e:** massa compartilhada carregada na inicializacao.
-- **Por que:** evita leitura repetida e exercita varios parametros.
+- **O que é:** massa compartilhada carregada na inicialização.
+- **Por que:** evita leitura repetida e exercita vários parâmetros.
 - **Como:** `SharedArray` importa `data/products.json` no callback.
 - **Arquivos:** [test/k6/scenarios/closedModel.js](test/k6/scenarios/closedModel.js), [test/k6/scenarios/openModel.js](test/k6/scenarios/openModel.js)
 
-### 9. Funcao setup
+### 9. Função setup
 
-- **O que e:** preparacao antes dos cenarios.
-- **Por que:** falha precoce quando API ou pre-condicoes estiverem indisponiveis.
+- **O que é:** preparação antes dos cenários.
+- **Por que:** falha precocemente quando a API ou as pré-condições estão indisponíveis.
 - **Como:** status, login administrativo e consulta de produtos.
 - **Arquivo:** [test/k6/performance.test.js](test/k6/performance.test.js)
 - **Trecho:** `setup()`.
 
-### 10. Metricas customizadas
+### 10. Métricas customizadas
 
-- **O que e:** Trends, Rates, Counters e Gauge.
-- **Por que:** mede operacoes e eventos de negocio.
-- **Como:** declaracoes centralizadas e alimentadas nos fluxos.
+- **O que é:** Trends, Rates, Counters e Gauge.
+- **Por que:** medem operações e eventos de negócio.
+- **Como:** declarações centralizadas e alimentadas nos fluxos; `active_cart_items` registra a quantidade de itens devolvida por `GET /cart`.
 - **Arquivo:** [test/k6/metrics/customMetrics.js](test/k6/metrics/customMetrics.js)
 
 ### 11. Modelo fechado
 
-- **O que e:** carga controlada por quantidade de VUs.
+- **O que é:** carga controlada por quantidade de VUs.
 - **Por que:** simula capacidade do sistema em modelagem fechada.
-- **Como:** executor ramping-vus e funcao exportada `closedModel`.
+- **Como:** executor ramping-vus e função exportada `closedModel`.
 - **Arquivos:** [test/k6/config/scenarios.js](test/k6/config/scenarios.js), [test/k6/performance.test.js](test/k6/performance.test.js)
 
 ### 12. Modelo aberto
 
-- **O que e:** carga controlada por taxa de chegada.
-- **Por que:** mede como o sistema recebe uma taxa constante de iteracoes.
+- **O que é:** carga controlada por taxa de chegada.
+- **Por que:** mede como o sistema recebe uma taxa constante de iterações.
 - **Como:** constant-arrival-rate com dropped_iterations monitorado.
 - **Arquivos:** [test/k6/config/scenarios.js](test/k6/config/scenarios.js), [test/k6/performance.test.js](test/k6/performance.test.js)
 
-### 13. Modularizacao
+### 13. Modularização
 
-- **O que e:** separacao por responsabilidades.
-- **Por que:** facilita manutencao e rastreabilidade.
+- **O que é:** separação por responsabilidades.
+- **Por que:** facilita manutenção e rastreabilidade.
 - **Como:** ES Modules em config, services, scenarios, utils e metrics.
 - **Arquivo:** estrutura descrita acima.
 
 ## Tabela de rastreabilidade
 
-| Requisito | Arquivo | Funcao ou implementacao | Explicacao |
+| Requisito | Arquivo | Função ou implementação | Explicação |
 |---|---|---|---|
-| Ramp-up/Ramp-down | [test/k6/config/scenarios.js](test/k6/config/scenarios.js) | `closedScenario`/`stages` | Rampas gradual e ramp-down |
-| Think Time | [test/k6/utils/thinkTime.js](test/k6/utils/thinkTime.js) | `sleepBetween()` | Tempos variaveis no fluxo fechado |
-| Checks | [test/k6/utils/responseUtils.js](test/k6/utils/responseUtils.js) | `checkResponse()` | Status, JSON e conteudo |
+| Ramp-up/Ramp-down | [test/k6/config/scenarios.js](test/k6/config/scenarios.js) | `closedScenario`/`stages` | Rampas graduais e ramp-down |
+| Think Time | [test/k6/utils/thinkTime.js](test/k6/utils/thinkTime.js) | `sleepBetween()` | Tempos variáveis no fluxo fechado |
+| Checks | [test/k6/utils/responseUtils.js](test/k6/utils/responseUtils.js) | `checkResponse()` | Status, JSON e conteúdo |
 | Thresholds | [test/k6/config/thresholds.js](test/k6/config/thresholds.js) | `buildThresholds()` | SLO global e por endpoint |
-| Dados unicos | [test/k6/utils/dataGenerator.js](test/k6/utils/dataGenerator.js) | `generateUniqueUser()` | Email sintético único |
-| Correlacao | [test/k6/scenarios/closedModel.js](test/k6/scenarios/closedModel.js) | token, productId, orderId | Reuso de dados entre requests |
-| Ambiente | [test/k6/config/environment.js](test/k6/config/environment.js) | `environment`/`__ENV` | Parametrizacao central |
+| Dados únicos | [test/k6/utils/dataGenerator.js](test/k6/utils/dataGenerator.js) | `generateUniqueUser()` | E-mail sintético único |
+| Correlação | [test/k6/scenarios/closedModel.js](test/k6/scenarios/closedModel.js) | token, productId, orderId | Reuso de dados entre requisições |
+| Ambiente | [test/k6/config/environment.js](test/k6/config/environment.js) | `environment`/`__ENV` | Parametrização central |
 | SharedArray | [test/k6/scenarios/openModel.js](test/k6/scenarios/openModel.js) | `SharedArray` | Massa externa efetivamente utilizada |
-| Setup | [test/k6/performance.test.js](test/k6/performance.test.js) | `setup()` | Pre-condicoes da execucao |
-| Metricas customizadas | [test/k6/metrics/customMetrics.js](test/k6/metrics/customMetrics.js) | Trends, Rates, Counter, Gauge | Medidas de negocio |
+| Setup | [test/k6/performance.test.js](test/k6/performance.test.js) | `setup()` | Pré-condições da execução |
+| Métricas customizadas | [test/k6/metrics/customMetrics.js](test/k6/metrics/customMetrics.js) | Trends, Rates, Counter, Gauge | Medidas de negócio |
 | Modelo fechado | [test/k6/scenarios/closedModel.js](test/k6/scenarios/closedModel.js) | `executeClosedIteration()` | Fluxo com ramping-vus |
 | Modelo aberto | [test/k6/scenarios/openModel.js](test/k6/scenarios/openModel.js) | `executeOpenIteration()` | Fluxo com arrival rate |
-| Modularizacao | [test/k6/services/authService.js](test/k6/services/authService.js) | Servicos HTTP | Separacao por responsabilidades |
+| Modularização | [test/k6/services/authService.js](test/k6/services/authService.js) | Serviços HTTP | Separação por responsabilidades |
 
-## Referencias
+## Referências
 
-- [Documentacao Grafana k6](https://grafana.com/docs/k6/latest/)
+- [Documentação do Grafana k6](https://grafana.com/docs/k6/latest/)
 - [API eCommerce oficial](https://github.com/tiagotaq/ecommerce_performance_lab_api)
 - Swagger da API em `http://localhost:3000/api-docs`
