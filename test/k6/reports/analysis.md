@@ -1,5 +1,62 @@
 # Analise dos resultados de performance
 
+## Atualizacao da execucao aberta de 13 de dezembro de 2026
+
+A nova execucao do perfil aberto iniciou em 13/12/2026 as 12h58min58s (UTC-3) e durou 122,02 s. Ela produziu 601 iteracoes, 6686 requisicoes HTTP, zero iteracoes descartadas e 529 falhas HTTP (7,91%). Foram aprovados 38 thresholds e reprovados 8.
+
+- O p95 global de `http_req_waiting` e `http_req_duration` foi 211,41 ms.
+- `GET /products`: p95 de duracao 814,02 ms e p95 de espera 814,02 ms.
+- `GET /search/products`: p95 de duracao 2006,65 ms e p95 de espera 2006,65 ms.
+- `POST /orders`: 529 falhas entre 601 tentativas; 72 checkouts bem-sucedidos (11,98%).
+- Os dois endpoints de catalogo responderam sem falhas HTTP nesta execucao e mesmo assim violaram o SLO.
+
+A evidencia visual personalizada esta em [summary-open.html](./summary-open.html). O dashboard nativo k6 desta mesma execucao esta em [web-dashboard-open.html](./web-dashboard-open.html). Os dados completos estao em [summary-open.json](./summary-open.json).
+
+## Evidencia do bonus — diagnosticos isolados de 11 de dezembro de 2026
+
+### Conclusao
+
+Foram encontrados dois endpoints de catalogo com latencia acima do SLO de **400 ms no p95**. Cada endpoint foi testado isoladamente contra a API local; ambos responderam HTTP 200 em todas as chamadas, sem erros HTTP nem iteracoes descartadas. Portanto, a falha observada e de desempenho, nao de disponibilidade ou resposta funcional.
+
+| Request executada | Chamadas ao endpoint | `http_req_waiting` p95 (TTFB) | `http_req_duration` p95 | `http_req_duration` p99 / max | Resultado do SLO |
+|---|---:|---:|---:|---:|---|
+| `GET /products?page=1&limit=1` | 975 | 805,68 ms | 805,75 ms | 811,05 / 814,14 ms | **FALHOU** — 2,01x o limite |
+| `GET /search/products?q=Notebook&page=1&limit=1` | 976 | 2.006,82 ms | 2.007,13 ms | 2.011,49 / 2.015,84 ms | **FALHOU** — 5,02x o limite |
+
+Parametros de cada diagnostico: `constant-arrival-rate` a 65 iteracoes/s por 15 segundos, um endpoint por vez. O total bruto do k6 inclui uma chamada adicional `GET /status` feita pelo `setup()`; por isso, os relatorios brutos registram 976 requests para o primeiro diagnostico e 977 para o segundo. As chamadas ao endpoint sob investigacao sao 975 e 976, respectivamente.
+
+### Evidencias da execucao
+
+- [Relatorio HTML da execucao aberta](./summary-open.html) — dashboard visual com distribuicao de requests, p95 por endpoint e thresholds.
+- [Resumo JSON da execucao aberta](./summary-open.json) — dados completos da carga de fluxo.
+- [Analise JSON de `GET /products`](./diagnostic-products-analysis.json) e [dados brutos](./diagnostic-products.json).
+- [Analise JSON de `GET /search/products`](./diagnostic-product_search-analysis.json) e [dados brutos](./diagnostic-product_search.json).
+
+Os resultados da execucao de fluxo aberto corroboram os diagnosticos isolados: `GET /products` teve p95 de 812,3 ms e `GET /search/products` teve p95 de 2.009,9 ms. Essa execucao produziu 600 iteracoes, 6.660 requests HTTP, zero descartadas e taxa global de erro HTTP de 8,15%; os thresholds correspondentes foram sinalizados pelo k6.
+
+### Requests e criterios usados
+
+O teste diagnostico define e envia estas requests em [diagnostics.test.js](../diagnostics.test.js):
+
+```javascript
+const url = endpoint === 'products'
+  ? `${environment.baseUrl}/products?page=1&limit=1`
+  : `${environment.baseUrl}/search/products?q=Notebook&page=1&limit=1`;
+const response = http.get(url, { tags: { endpoint } });
+```
+
+O criterio de aceitacao e `p(95) <= 400 ms` para TTFB e duracao total, conforme [thresholds definidos no teste](../diagnostics.test.js). A API foi consultada em `http://localhost:3000`; `BASE_URL` e `SLO_MS` podem ser alterados pelo ambiente.
+
+Os checks de status 200 passaram em todas as chamadas (975/975 e 976/976), `http_req_failed` foi 0% e `dropped_iterations` foi zero. Mesmo assim, os thresholds de latencia falharam, gerando codigo de saida 99 do k6. Esse codigo indica que o limite de desempenho foi violado; os arquivos de evidencia foram gerados normalmente.
+
+### Contexto da API de laboratorio
+
+As rotas correspondentes em [app.js](../../../src/ecommerce_performance_lab_api/src/app.js) aplicam os perfis `gradual-latency` e `abrupt-latency`. A configuracao em [performance.js](../../../src/ecommerce_performance_lab_api/src/utils/performance.js) adiciona, acima de 60 requisicoes/s, 800 ms ao primeiro perfil e 2.000 ms ao segundo. Isso explica os sintomas nesta API didatica; o teste mediu os tempos observados e nao alterou o codigo da API.
+
+Os diagnosticos foram executados sequencialmente, somente contra a instancia local, em 11/12/2026. Para reproduzi-los, inicie a API e execute `npm run diagnostic:products` e depois `npm run diagnostic:search` na raiz do repositorio. Os thresholds devem falhar intencionalmente quando a carga ultrapassa o limite preparado no laboratorio.
+
+As secoes seguintes preservam resultados historicos de outras execucoes.
+
 ## Ambiente e configuracao
 
 - Data: 5 de dezembro de 2026
@@ -83,16 +140,34 @@ O resumo gerado por essa execucao esta em [summary-open.json](./summary-open.jso
 
 Cada diagnostico usou `constant-arrival-rate` a 65 iteracoes/s por 15 s, isolado e sequencialmente. Houve zero iteracoes descartadas.
 
-| Endpoint | Requisicoes | Throughput | `http_req_waiting` p95 / p99 | `http_req_duration` p95 / p99 | Maximo total | Resultado |
+As requests medidas foram:
+
+```http
+GET http://localhost:3000/products?page=1&limit=1
+GET http://localhost:3000/search/products?q=Notebook&page=1&limit=1
+```
+
+O teste faz ainda `GET http://localhost:3000/status` uma vez no `setup()` para verificar a disponibilidade da API. O trecho que seleciona e dispara a request está em [diagnostics.test.js](../diagnostics.test.js):
+
+```javascript
+const url = endpoint === 'products'
+  ? `${environment.baseUrl}/products?page=1&limit=1`
+  : `${environment.baseUrl}/search/products?q=Notebook&page=1&limit=1`;
+const response = http.get(url, { tags: { endpoint } });
+```
+
+O limite esperado para o p95 de `http_req_waiting` e `http_req_duration` é `<= 400 ms`; os dois endpoints responderam HTTP 200, mas ultrapassaram esse limite. Os totais abaixo distinguem as 976 requests ao endpoint diagnosticado da chamada de setup a `/status` (977 requests HTTP no relatório bruto).
+
+| Endpoint | Requests ao endpoint | Throughput observado (inclui setup) | `http_req_waiting` p95 / p99 | `http_req_duration` p95 / p99 | Maximo total | Resultado |
 |---|---:|---:|---:|---:|---:|---|
-| `GET /products` | 977 (inclui setup) | 61,73 req/s | 814,11 / 815,13 ms | 814,11 / 815,13 ms | 815,76 ms | HTTP 200; ambas violaram p95 <= 400 ms |
-| `GET /search/products` | 977 (inclui setup) | 57,39 req/s | 2016,32 / 2017,19 ms | 2016,46 / 2017,65 ms | 2018,62 ms | HTTP 200; ambas violaram p95 <= 400 ms |
+| `GET /products?page=1&limit=1` | 976 | 61,73 req/s | 814,11 / 815,13 ms | 814,11 / 815,13 ms | 815,76 ms | HTTP 200; ambas violaram p95 <= 400 ms |
+| `GET /search/products?q=Notebook&page=1&limit=1` | 976 | 57,39 req/s | 2016,32 / 2017,19 ms | 2016,46 / 2017,65 ms | 2018,62 ms | HTTP 200; ambas violaram p95 <= 400 ms |
 
 ### Sintomas observados e causas possiveis
 
-- **Sintoma — `GET /products`:** p95 de 814,11 ms no diagnostico a 65 iteracoes/s.
+- **Sintoma — `GET /products?page=1&limit=1`:** p95 de 814,11 ms no diagnostico a 65 iteracoes/s.
 - **Possivel causa indicada pelo codigo original:** o perfil `gradual-latency` seleciona 800 ms quando a taxa global ultrapassa 60 requisicoes/s. O teste nao alterou esse mecanismo.
-- **Sintoma — `GET /search/products`:** p95 de 2016,46 ms no diagnostico a 65 iteracoes/s.
+- **Sintoma — `GET /search/products?q=Notebook&page=1&limit=1`:** p95 de 2016,46 ms no diagnostico a 65 iteracoes/s.
 - **Possivel causa indicada pelo codigo original:** o perfil `abrupt-latency` adiciona 2000 ms quando a taxa global passa de 60 requisicoes/s.
 - **Sintoma adicional — `POST /orders`:** 552 respostas 503 entre 601 tentativas no modelo aberto e 278 entre 328 no fechado.
 - **Possivel causa indicada pelo codigo original:** a rota usa `abrupt-errors`, configurado para 90% de chance de erro acima de 10 requisicoes/s. Essa observacao foi registrada separadamente; os dois endpoints de lentidao acima ja atendem ao bonus.

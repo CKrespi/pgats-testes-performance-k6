@@ -7,13 +7,13 @@
     "http_req_waiting": {
       "description": "Tempo até o primeiro byte da resposta (TTFB)",
       "values": {
-        "p(95)": 814.10825,
-        "p(99)": 815.12815,
-        "avg": 767.9637222336072,
-        "min": 50.7398,
-        "med": 809.83185,
-        "max": 815.7584,
-        "p(90)": 813.1868999999999
+        "p(95)": 805.67825,
+        "p(99)": 811.046998,
+        "avg": 760.781385538461,
+        "min": 49.9805,
+        "med": 800.3166,
+        "max": 814.1426,
+        "p(90)": 805.57466
       },
       "thresholds": {
         "p(95)<=400": {
@@ -24,13 +24,13 @@
     "http_req_duration": {
       "description": "Duração total da requisição, excluindo bloqueio, conexão e TLS",
       "values": {
-        "avg": 767.9733217213122,
-        "min": 50.7398,
-        "med": 809.83185,
-        "max": 815.7584,
-        "p(90)": 813.1928499999999,
-        "p(95)": 814.10825,
-        "p(99)": 815.12815
+        "min": 49.9805,
+        "med": 800.5843,
+        "max": 814.1426,
+        "p(90)": 805.58692,
+        "p(95)": 805.74744,
+        "p(99)": 811.046998,
+        "avg": 760.8510914871794
       },
       "thresholds": {
         "p(95)<=400": {
@@ -42,7 +42,7 @@
   "httpReqFailed": {
     "rate": 0,
     "passes": 0,
-    "fails": 976
+    "fails": 975
   },
   "droppedIterations": 0,
   "thresholds": {
